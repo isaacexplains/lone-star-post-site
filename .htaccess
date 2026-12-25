@@ -1,0 +1,25 @@
+# Lone Star Post — root web rules (Apache/LiteSpeed, Hostinger shared hosting).
+# Security headers added 2026-12-10, matching the standard on Isaac's other sites.
+
+Options -Indexes
+
+# --- Never serve source, data or archive files -------------------
+<FilesMatch "\.(sql|md|markdown|ini|log|bak|old|dist|save|swp|zip|tar|gz|tgz|7z|rar|py|sh)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(bak|old|save|swp|orig)[.-]">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git(/.*)?$
+
+# --- Security headers ---------------------------------------------
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>

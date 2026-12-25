@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>African Movies | Lone Star Post</title>
+<meta name="description" content="Watch full African movies free on Lone Star Post: Liberian, Nigerian and Ghanaian feature films streaming from the official channels of their producers, plus Movie Time on Lone Star TV.">
+<link rel="stylesheet" href="styles.css?v=20261207ft1">
+<link rel="icon" type="image/jpeg" href="assets/profile-official.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a204e">
+<link rel="apple-touch-icon" href="assets/radio-icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liberia Radio TV">
+<style>
+  .radio-hero { background:#0a204e; color:#fff; padding:26px 0 20px; }
+  .radio-hero h1 { margin:0 0 6px; font-size:1.7rem; line-height:1.2; }
+  .radio-hero p { margin:0; color:#d7e0f2; max-width:640px; }
+  .radio-search { margin:18px 0 6px; }
+  .radio-search input { width:100%; box-sizing:border-box; padding:12px 14px; font-size:1rem; border:1px solid #c9d2e4; border-radius:10px; }
+  .radio-grid { display:grid; align-items:start; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; margin:16px 0 110px; }
+  .station { border:1px solid #dde3ee; border-radius:14px; padding:16px; background:#fff; display:flex; flex-direction:column; gap:6px; }
+  .station .s-name { font-weight:700; font-size:1.08rem; color:#0a204e; }
+  .station .s-meta { color:#5a6580; font-size:.92rem; }
+  .station .s-cat { display:inline-block; font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; color:#8a6d1f; background:#f7ecd0; border-radius:20px; padding:2px 9px; width:max-content; }
+  .station .s-play { margin-top:8px; display:flex; align-items:center; gap:10px; }
+  .play-btn { border:0; cursor:pointer; background:#BF1E2D; color:#fff; font-weight:700; font-size:.95rem; border-radius:24px; padding:10px 18px; }
+  .play-btn:hover { background:#9c1825; }
+  .station.playing { border-color:#BF1E2D; box-shadow:0 0 0 2px rgba(191,30,45,.15); }
+  .station.playing .play-btn { background:#0a204e; }
+  .live-dot { display:none; width:9px; height:9px; border-radius:50%; background:#BF1E2D; animation:pulse 1.2s infinite; }
+  .station.playing .live-dot { display:inline-block; }
+  .s-status { font-size:.85rem; color:#5a6580; min-height:1em; }
+  .s-status.err { color:#BF1E2D; }
+  @keyframes pulse { 0%{opacity:1} 50%{opacity:.3} 100%{opacity:1} }
+  .player-bar { position:fixed; left:0; right:0; bottom:0; background:#0a204e; color:#fff; padding:10px 0; box-shadow:0 -2px 12px rgba(0,0,0,.25); z-index:50; }
+  .player-inner { display:flex; align-items:center; gap:14px; }
+  .player-inner .p-btn { border:0; cursor:pointer; background:#BF1E2D; color:#fff; width:46px; height:46px; border-radius:50%; font-size:1.05rem; flex:0 0 auto; }
+  .player-inner .p-info { min-width:0; }
+  .player-inner .p-name { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .player-inner .p-sub { font-size:.85rem; color:#c9d4ea; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .player-inner input[type=range] { margin-left:auto; width:110px; accent-color:#e8c766; }
+  .radio-note { color:#5a6580; font-size:.92rem; margin:10px 0 0; }
+  .section-title { color:#0a204e; font-size:1.35rem; margin:28px 0 4px; }
+  .section-sub { color:#5a6580; margin:0 0 6px; max-width:640px; }
+  .tv-player { position:relative; background:#000; border-radius:14px; overflow:hidden; margin:14px 0 4px; aspect-ratio:16/9; }
+  .tv-player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .tv-placeholder { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; color:#d7e0f2; padding:20px; }
+  .tv-placeholder .tv-big { font-size:1.15rem; font-weight:700; color:#fff; }
+  .tv-now { display:flex; align-items:center; gap:12px; margin:8px 0 0; }
+  .tv-now .tv-now-name { font-weight:700; color:#0a204e; }
+  .tv-stop { border:1px solid #c9d2e4; background:#fff; color:#0a204e; cursor:pointer; font-weight:700; font-size:.85rem; border-radius:20px; padding:6px 14px; }
+  .tv-stop:hover { border-color:#BF1E2D; color:#BF1E2D; }
+  .tv-grid { margin-bottom:8px; }
+  .station.watching { border-color:#BF1E2D; box-shadow:0 0 0 2px rgba(191,30,45,.15); }
+  .station.watching .play-btn { background:#0a204e; }
+  .station.watching .live-dot { display:inline-block; }
+  a.play-btn { text-decoration:none; display:inline-block; }
+  .watch-alt { margin-top:8px; font-size:.85rem; color:#5a6580; }
+  .lstv-player { position:relative; background:#000; border-radius:14px; overflow:hidden; margin:14px 0 4px; aspect-ratio:16/9; box-shadow:0 0 0 2px #c9a227, 0 10px 28px rgba(10,32,78,.28); }
+  .lstv-player video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; }
+  .lstv-player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .lstv-brand { position:absolute; top:10px; left:10px; z-index:3; background:rgba(10,32,78,.88); color:#e8c766; font-weight:800; letter-spacing:.06em; font-size:.95rem; padding:6px 12px; border-radius:8px; pointer-events:none; }
+  .lstv-badge { position:absolute; top:10px; right:10px; z-index:3; background:#BF1E2D; color:#fff; font-weight:700; letter-spacing:.06em; font-size:.62rem; padding:3px 8px; border-radius:6px; pointer-events:none; }
+  .lstv-sound { position:absolute; right:10px; bottom:10px; z-index:3; border:0; cursor:pointer; background:#e8c766; color:#0a204e; font-weight:800; font-size:.9rem; border-radius:24px; padding:10px 18px; box-shadow:0 4px 14px rgba(0,0,0,.35); }
+  .lstv-sound:hover { background:#d9b84a; }
+  .lstv-guide { background:#0a204e; color:#fff; border-radius:14px; padding:14px 16px; margin:10px 0 4px; display:flex; flex-direction:column; gap:6px; }
+  .lstv-guide .g-row { display:flex; gap:10px; align-items:baseline; min-width:0; }
+  .lstv-guide .g-label { flex:0 0 auto; font-size:.72rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:#e8c766; background:rgba(232,199,102,.12); border-radius:20px; padding:2px 9px; }
+  .lstv-guide .g-title { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lstv-guide .g-next .g-title { font-weight:400; color:#d7e0f2; }
+  .lstv-note { color:#5a6580; font-size:.92rem; margin:10px 0 0; }
+  @media (max-width:560px){ .player-inner input[type=range]{ display:none; } }
+  @media (max-width:719px){
+    .radio-grid { grid-template-columns:repeat(2,1fr); gap:8px; margin:12px 0 100px; }
+    .movie-grid { grid-template-columns:repeat(2,1fr); gap:8px; margin:12px 0 24px; }
+    .station { padding:9px; border-radius:10px; gap:4px; }
+    .station .s-name { font-size:.88rem; line-height:1.25; }
+    .station .s-meta { font-size:.76rem; line-height:1.3; }
+    .station .s-cat { font-size:.62rem; padding:1px 7px; }
+    .station .s-play { margin-top:5px; gap:7px; }
+    .play-btn { font-size:.78rem; padding:6px 11px; }
+    .s-status { font-size:.75rem; }
+    .watch-alt { font-size:.75rem; margin-top:5px; }
+  }
+</style>
+<style>
+  .movie-player { position:relative; background:#000; border-radius:14px; overflow:hidden; margin:14px 0 4px; aspect-ratio:16/9; box-shadow:0 0 0 2px #c9a227, 0 10px 28px rgba(10,32,78,.28); }
+  .movie-player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .movie-now { background:#0a204e; color:#fff; border-radius:14px; padding:14px 16px; margin:10px 0 4px; }
+  .movie-now .mn-label { font-size:.72rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:#e8c766; }
+  .movie-now .mn-title { font-weight:700; font-size:1.1rem; margin-top:2px; }
+  .movie-now .mn-sub { color:#d7e0f2; font-size:.92rem; margin-top:2px; }
+  .movie-grid { display:grid; align-items:start; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; margin:16px 0 30px; }
+  .movie-card { border:1px solid #dde3ee; border-radius:14px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+  .movie-card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#0a204e; }
+  .movie-card .mc-body { padding:12px 14px 14px; display:flex; flex-direction:column; gap:5px; flex:1; }
+  .movie-card .mc-title { font-weight:700; color:#0a204e; font-size:1.05rem; }
+  .movie-card .mc-meta { font-size:.8rem; letter-spacing:.03em; text-transform:uppercase; color:#8a6d1f; }
+  .movie-card .mc-syn { color:#3c465e; font-size:.92rem; flex:1; }
+  .movie-card .mc-by { font-size:.85rem; color:#5a6580; }
+  .movie-card .mc-by a { color:#0a204e; }
+  .watch-btn { border:0; cursor:pointer; background:#BF1E2D; color:#fff; font-weight:700; font-size:.95rem; border-radius:24px; padding:10px 18px; margin-top:8px; align-self:flex-start; }
+  .watch-btn:hover { background:#9c1825; }
+  .sched { background:#fff; border:1px solid #dde3ee; border-radius:14px; padding:14px 16px; margin:12px 0 4px; }
+  .sched .sc-row { display:flex; gap:10px; padding:6px 0; border-bottom:1px solid #eef1f7; align-items:baseline; }
+  .sched .sc-row:last-child { border-bottom:0; }
+  .sched .sc-time { flex:0 0 auto; font-weight:700; color:#0a204e; font-size:.92rem; }
+  .sched .sc-title { color:#3c465e; }
+  .promo-ticker { position:absolute; left:0; right:0; bottom:0; z-index:6; background:rgba(10,32,78,.93); border-top:2px solid #c9a227; overflow:hidden; height:36px; display:flex; align-items:center; pointer-events:none; }
+  .promo-ticker .pt-track { display:inline-flex; white-space:nowrap; animation:ptScroll 48s linear infinite; will-change:transform; }
+  .promo-ticker .pt-text { color:#fff; font-weight:700; font-size:.92rem; letter-spacing:.02em; }
+  .promo-ticker .pt-text b { color:#e8c766; }
+  @keyframes ptScroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+  .promo { border-radius:14px; padding:18px; margin:18px 0 4px; color:#fff; background:#0a204e; box-shadow:0 8px 22px rgba(10,32,78,.18); }
+  .promo .p-kicker { font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#e8c766; }
+  .promo .p-title { font-size:1.3rem; font-weight:800; margin:4px 0 6px; line-height:1.25; }
+  .promo .p-text { color:#d7e0f2; margin:0 0 12px; max-width:640px; }
+  .promo .p-btn { display:inline-block; background:#BF1E2D; color:#fff; font-weight:700; border-radius:24px; padding:11px 22px; text-decoration:none; }
+  .promo .p-btn:hover { background:#9c1825; }
+  .promo .p-btn.gold { background:#e8c766; color:#0a204e; }
+  .promo .p-btn.gold:hover { background:#d9b84a; }
+  .promo .p-fine { font-size:.8rem; color:#aebadd; margin:10px 0 0; }
+</style>
+
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="brand">
+      <span class="brand-mark">
+        <img class="brand-logo" src="assets/profile-official.jpg" alt="Lone Star Post logo" width="56" height="56">
+      </span>
+      <div>
+        <p class="brand-name"><a href="index.html">LONE STAR POST</a></p>
+        <p class="tagline">Liberia news as it breaks.</p>
+      </div>
+    </div>
+    <div class="masthead-date">
+      Monrovia, Liberia<br>
+      News from home, and from Liberians everywhere
+    </div>
+      <a href="app.html" style="display:inline-block;margin-top:8px;background:#D9A419;color:#0A1C3A;font-weight:700;padding:8px 18px;border-radius:999px;text-decoration:none;">Open App</a>
+  </div>
+  <nav class="catnav" aria-label="Categories">
+    <div class="wrap">
+      <button class="nav-toggle" type="button" aria-expanded="false">&#9776; Menu</button>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="radio.html">Lone Star TV</a></li>
+        <li><a href="politics.html">Politics</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li><a href="crime.html">Crime</a></li>
+        <li><a href="community.html">Community</a></li>
+          <li><a href="jobs/index.html">Jobs</a></li>
+        <li><a href="spotlight.html">Spotlight</a></li>
+        <li><a href="fun.html">Fun</a></li>
+        <li><a href="liberans-abroad.html">Liberians Abroad</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<section class="radio-hero">
+  <div class="wrap">
+    <h1>African Movies</h1>
+    <p>Full feature films from Liberia, Nigeria, and Ghana, free to watch right here. Every film streams from the official YouTube channel of its own producer or studio: Lone Star Post hosts nothing and copies nothing, and the filmmakers keep full ownership of their work.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <h2 class="section-title">Watch a Movie</h2>
+  <p class="section-sub">Tap Watch here on any film below and it plays in this viewer. Tap a different film to switch.</p>
+  <div class="movie-player" id="moviePlayer">
+    <iframe id="movieFrame" title="African movie player" src="https://www.youtube.com/embed/xcu63Oipn_w" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <div class="promo-ticker" aria-hidden="true"><div class="pt-track"><span class="pt-text"><b>ISAAC EXPLAINS:</b> Study Abroad, Scholarships and Immigration. Start your application at isaacexplains.com &nbsp;&#8226;&nbsp; <b>LIBTRADEHUB:</b> Buy, Sell and Hire across Liberia at libtradehub.com &nbsp;&#8226;&nbsp; <b>LIBCONNECT:</b> Liberians are meeting at getlibconnect.com &nbsp;&#8226;&nbsp; <b>MOVIE TIME:</b> Full African movies play on Lone Star TV between the loops &nbsp;&#8226;&nbsp; <b>COMEDY TIME:</b> Akpan and Oduma comedy plays on Lone Star TV after Movie Time &nbsp;&#8226;&nbsp; Follow <b>LONE STAR POST</b> for breaking news, sports and stories all day &nbsp;&#8226;&nbsp; </span><span class="pt-text"><b>ISAAC EXPLAINS:</b> Study Abroad, Scholarships and Immigration. Start your application at isaacexplains.com &nbsp;&#8226;&nbsp; <b>LIBTRADEHUB:</b> Buy, Sell and Hire across Liberia at libtradehub.com &nbsp;&#8226;&nbsp; <b>LIBCONNECT:</b> Liberians are meeting at getlibconnect.com &nbsp;&#8226;&nbsp; <b>MOVIE TIME:</b> Full African movies play on Lone Star TV between the loops &nbsp;&#8226;&nbsp; <b>COMEDY TIME:</b> Akpan and Oduma comedy plays on Lone Star TV after Movie Time &nbsp;&#8226;&nbsp; Follow <b>LONE STAR POST</b> for breaking news, sports and stories all day &nbsp;&#8226;&nbsp; </span></div></div>
+  </div>
+  <div class="movie-now">
+    <div class="mn-label">Now in the viewer</div>
+    <div class="mn-title" id="movieNowTitle">The Woman in White</div>
+    <div class="mn-sub" id="movieNowSub">Liberia &middot; Drama &middot; from Base 2 Studios</div>
+  </div>
+
+  
+  
+  <h2 class="section-title">Movie Time on Lone Star TV</h2>
+  <p class="section-sub">Our TV channel on the <a href="radio.html">Radio &amp; TV page</a> plays these films between its regular loops, in rotation, a few hours at a time, so everyone watching catches the same movie at the same moment. Here is what is coming up on the channel:</p>
+  <div class="sched" id="movieSched"><div class="sc-row"><span class="sc-title">Loading the schedule...</span></div></div>
+  <p class="radio-note">Times are shown in Liberia time (GMT) and US Eastern Time. When a live broadcast is on, it takes over the channel and Movie Time resumes afterwards.</p>
+
+
+  
+  <h2 class="section-title">The Catalogue</h2>
+  <div class="movie-grid">
+<div class="movie-card"><img src="https://i.ytimg.com/vi/xcu63Oipn_w/hqdefault.jpg" alt="The Woman in White movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">The Woman in White</div><div class="mc-meta">Liberia &middot; 2026 &middot; Drama</div><div class="mc-syn">Linda has built a peaceful life, but when a familiar face from her past reappears, she is caught between loyalty, love, and the cost of choices made long ago.</div><div class="mc-by">From <a href="https://www.youtube.com/@base2studioinc.877" target="_blank" rel="noopener">Base 2 Studios</a> &middot; <a href="https://www.youtube.com/watch?v=xcu63Oipn_w" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="xcu63Oipn_w" data-title="The Woman in White">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/FUzxc0_3pg8/hqdefault.jpg" alt="Invest in My Heart movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Invest in My Heart</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Romance drama</div><div class="mc-syn">A Lagos romance about ambition, guarded hearts, and quiet betrayal. Starring Ruth Kadiri, Van Vicker, and Uche Jombo.</div><div class="mc-by">From <a href="https://www.youtube.com/@RuthKadiri247" target="_blank" rel="noopener">RuthKadiri247</a> &middot; <a href="https://www.youtube.com/watch?v=FUzxc0_3pg8" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="FUzxc0_3pg8" data-title="Invest in My Heart">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/j31-LEWAgXs/hqdefault.jpg" alt="Awaiting Grace movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Awaiting Grace</div><div class="mc-meta">Liberia &middot; 2026 &middot; Faith and family drama</div><div class="mc-syn">A powerful story of redemption, family, faith, and second chances, from Liberian producer Korto Davis.</div><div class="mc-by">From <a href="https://www.youtube.com/@Magicpluz" target="_blank" rel="noopener">KKL TV</a> &middot; <a href="https://www.youtube.com/watch?v=j31-LEWAgXs" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="j31-LEWAgXs" data-title="Awaiting Grace">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/7ps9PQNfApg/hqdefault.jpg" alt="Bed of Thorns movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Bed of Thorns</div><div class="mc-meta">Ghana &middot; 2026 &middot; Drama</div><div class="mc-syn">Complex relationships face life's hardest moments with courage. Starring Sir Nelson, Hailey Sumney, and Kofi Adjorlolo.</div><div class="mc-by">From <a href="https://www.youtube.com/@sirnelsonproductions" target="_blank" rel="noopener">SIR NELSON PRODUCTIONS</a> &middot; <a href="https://www.youtube.com/watch?v=7ps9PQNfApg" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="7ps9PQNfApg" data-title="Bed of Thorns">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/YxkVrLaovns/hqdefault.jpg" alt="Weight of Gold movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Weight of Gold</div><div class="mc-meta">Liberia &middot; 2026 &middot; Drama</div><div class="mc-syn">Jartu endures five years of hunger and humiliation at a remote rock-crushing factory to repay what she owes, then returns home to a truth she never expected.</div><div class="mc-by">From <a href="https://www.youtube.com/@base2studioinc.877" target="_blank" rel="noopener">Base 2 Studios</a> &middot; <a href="https://www.youtube.com/watch?v=YxkVrLaovns" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="YxkVrLaovns" data-title="Weight of Gold">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/D-eZz0IKrFk/hqdefault.jpg" alt="A Christmas Fairytale movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">A Christmas Fairytale</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Romance</div><div class="mc-syn">One TikTok challenge makes Moji realise she has never had the Christmas romance she always wanted, and a practice kiss changes everything.</div><div class="mc-by">From <a href="https://www.youtube.com/@OmoniOboliTv" target="_blank" rel="noopener">Omoni Oboli TV</a> &middot; <a href="https://www.youtube.com/watch?v=D-eZz0IKrFk" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="D-eZz0IKrFk" data-title="A Christmas Fairytale">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/75aXd_CjFz4/hqdefault.jpg" alt="Wrong Victim movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Wrong Victim</div><div class="mc-meta">Liberia &middot; 2026 &middot; Drama</div><div class="mc-syn">The wrong place at the wrong time: some choices can't be undone, and some truths can't stay hidden.</div><div class="mc-by">From <a href="https://www.youtube.com/@Magicpluz" target="_blank" rel="noopener">KKL TV</a> &middot; <a href="https://www.youtube.com/watch?v=75aXd_CjFz4" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="75aXd_CjFz4" data-title="Wrong Victim">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/gbNKLQVa5I8/hqdefault.jpg" alt="Mr Mango Tango movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Mr Mango Tango</div><div class="mc-meta">Liberia &middot; 2026 &middot; Romantic comedy</div><div class="mc-syn">Jalloh's first wife Binta returns alive after being mistakenly declared dead, leaving him caught between two wives, two families, and one chaotic household.</div><div class="mc-by">From <a href="https://www.youtube.com/@base2studioinc.877" target="_blank" rel="noopener">Base 2 Studios</a> &middot; <a href="https://www.youtube.com/watch?v=gbNKLQVa5I8" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="gbNKLQVa5I8" data-title="Mr Mango Tango">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/srH_cKp_9CQ/hqdefault.jpg" alt="The House Manager movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">The House Manager</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Family suspense</div><div class="mc-syn">After a hit-and-run destroys her brother's football career, Ify joins the powerful Lawal household as their house manager to uncover the secrets that can save him.</div><div class="mc-by">From <a href="https://www.youtube.com/@OmoniOboliTv" target="_blank" rel="noopener">Omoni Oboli TV</a> &middot; <a href="https://www.youtube.com/watch?v=srH_cKp_9CQ" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="srH_cKp_9CQ" data-title="The House Manager">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/NTgGR33HfIA/hqdefault.jpg" alt="More Than a Maid movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">More Than a Maid</div><div class="mc-meta">Liberia &middot; 2026 &middot; Drama</div><div class="mc-syn">A maid develops feelings for her widowed employer, and hidden intentions threaten to tear the family apart.</div><div class="mc-by">From <a href="https://www.youtube.com/@Magicpluz" target="_blank" rel="noopener">KKL TV</a> &middot; <a href="https://www.youtube.com/watch?v=NTgGR33HfIA" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="NTgGR33HfIA" data-title="More Than a Maid">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/kQCTtgyXJqg/hqdefault.jpg" alt="Achoo Virus movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Achoo Virus</div><div class="mc-meta">Ghana &middot; 2026 &middot; Drama thriller</div><div class="mc-syn">The virus nobody saw coming: a story that keeps you on the edge of your seat, written and directed by Michael Ranklin Nyarko.</div><div class="mc-by">From <a href="https://www.youtube.com/@mrn-studiosinc" target="_blank" rel="noopener">MRN-STUDIOS</a> &middot; <a href="https://www.youtube.com/watch?v=kQCTtgyXJqg" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="kQCTtgyXJqg" data-title="Achoo Virus">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/IaH1AlK278g/hqdefault.jpg" alt="Breaking of the Bush movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Breaking of the Bush</div><div class="mc-meta">Liberia &middot; Drama</div><div class="mc-syn">A poor father struggling to pay his daughter's tuition fights to free her from the grip of tradition. A film directed by Frank Artus.</div><div class="mc-by">From <a href="https://www.youtube.com/@artusfranktv" target="_blank" rel="noopener">Frank Artus Tv</a> &middot; <a href="https://www.youtube.com/watch?v=IaH1AlK278g" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="IaH1AlK278g" data-title="Breaking of the Bush">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/FhoqS0zfnrI/hqdefault.jpg" alt="From Ashes to Flame movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">From Ashes to Flame</div><div class="mc-meta">Liberia &middot; 2026 &middot; Emotional drama</div><div class="mc-syn">Gift, rejected before she was even born and raised by her mother against all odds, fights to build a better future as a truth buried in the past refuses to stay hidden.</div><div class="mc-by">From <a href="https://www.youtube.com/@base2studioinc.877" target="_blank" rel="noopener">Base 2 Studios</a> &middot; <a href="https://www.youtube.com/watch?v=FhoqS0zfnrI" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="FhoqS0zfnrI" data-title="From Ashes to Flame">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/VUzt40TJCKM/hqdefault.jpg" alt="My Mother's Christmas Guest movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">My Mother's Christmas Guest</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Christmas romance</div><div class="mc-syn">Amara brings her boyfriend home for Christmas, only to find her ex-fiancé waiting, courtesy of her mother, and old feelings resurface as the family revives a cherished tradition.</div><div class="mc-by">From <a href="https://www.youtube.com/@OmoniOboliTv" target="_blank" rel="noopener">Omoni Oboli TV</a> &middot; <a href="https://www.youtube.com/watch?v=VUzt40TJCKM" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="VUzt40TJCKM" data-title="My Mother's Christmas Guest">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/_g694Z2FXhs/hqdefault.jpg" alt="Street Husband movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Street Husband</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Drama</div><div class="mc-syn">A bold marriage drama about love, pride and the hustle to survive, starring Ruth Kadiri, Ujam Chukwunonso and Qwasi Blay.</div><div class="mc-by">From <a href="https://www.youtube.com/@RuthKadiri247" target="_blank" rel="noopener">RuthKadiri247</a> &middot; <a href="https://www.youtube.com/watch?v=_g694Z2FXhs" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="_g694Z2FXhs" data-title="Street Husband">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/La0Nkr1NFxk/hqdefault.jpg" alt="AGOO movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">AGOO</div><div class="mc-meta">Ghana &middot; 2026 &middot; Drama</div><div class="mc-syn">A Volta Region love story: a fisherman with empty nets and a dream of a poultry farm meets a national service volunteer from Accra who came to find her roots, and a choice that will cost them both.</div><div class="mc-by">From <a href="https://www.youtube.com/@VorecineFilmsAfrican" target="_blank" rel="noopener">VORECINE</a> &middot; <a href="https://www.youtube.com/watch?v=La0Nkr1NFxk" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="La0Nkr1NFxk" data-title="AGOO">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/oBkxgn-YoX4/hqdefault.jpg" alt="Like Mother Like Scar movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Like Mother Like Scar</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Drama</div><div class="mc-syn">An unexpected encounter threatens to unravel the life Mary has carefully built, forcing her to confront a past she thought she had left behind. Starring Uche Jombo, Toyin Abraham, Bolaji Ogunmola and Odunlade Adekola.</div><div class="mc-by">From <a href="https://www.youtube.com/@bolajiogunmolatv" target="_blank" rel="noopener">BOLAJI OGUNMOLA TV</a> &middot; <a href="https://www.youtube.com/watch?v=oBkxgn-YoX4" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="oBkxgn-YoX4" data-title="Like Mother Like Scar">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/szslxx18_0s/hqdefault.jpg" alt="Sparks and Butterflies movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Sparks and Butterflies</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Romance drama</div><div class="mc-syn">Elohor sets out to make the businessman she blames for her company's collapse fall in love with her and break his heart, then finds herself falling for him as buried secrets unravel.</div><div class="mc-by">From <a href="https://www.youtube.com/@OmoniOboliTv" target="_blank" rel="noopener">Omoni Oboli TV</a> &middot; <a href="https://www.youtube.com/watch?v=szslxx18_0s" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="szslxx18_0s" data-title="Sparks and Butterflies">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/kNo6ZAhoyC0/hqdefault.jpg" alt="Hearts at Stake movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Hearts at Stake</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Christmas romance</div><div class="mc-syn">Natasha Bello swears off love to prove herself worthy of her father's business empire, then finds herself drawn to her rival Chidi as Christmas approaches. Starring Chisom Agoawuike and Victory Michael.</div><div class="mc-by">From <a href="https://www.youtube.com/@OmoniOboliTv" target="_blank" rel="noopener">Omoni Oboli TV</a> &middot; <a href="https://www.youtube.com/watch?v=kNo6ZAhoyC0" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="kNo6ZAhoyC0" data-title="Hearts at Stake">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/lL4jB2KM514/hqdefault.jpg" alt="A Secret for the Season movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">A Secret for the Season</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Drama</div><div class="mc-syn">Benita Edet arrives in Lagos chasing a truth that could change her life forever. Starring John Ekanem, Chisom Agoawuike and Tina Mba.</div><div class="mc-by">From <a href="https://www.youtube.com/@OmoniOboliTv" target="_blank" rel="noopener">Omoni Oboli TV</a> &middot; <a href="https://www.youtube.com/watch?v=lL4jB2KM514" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="lL4jB2KM514" data-title="A Secret for the Season">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/A7K5OyFZrdE/hqdefault.jpg" alt="Her Majesty movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Her Majesty</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Royal drama</div><div class="mc-syn">A heavy burden is suddenly placed on the crown. Starring Chacha Eke, Lilian Esoro and Qwasi Blay.</div><div class="mc-by">From <a href="https://www.youtube.com/@RuthKadiri247" target="_blank" rel="noopener">RuthKadiri247</a> &middot; <a href="https://www.youtube.com/watch?v=A7K5OyFZrdE" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="A7K5OyFZrdE" data-title="Her Majesty">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/0s-_vfqU2fk/hqdefault.jpg" alt="Expensive Rule movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Expensive Rule</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Drama</div><div class="mc-syn">A Nigerian drama about love, ambition and the price of the rules people live by. Starring Sarian Martin, Yusuf Muhammad Awwal and Ifeka Doris.</div><div class="mc-by">From <a href="https://www.youtube.com/@RuthKadiri247" target="_blank" rel="noopener">RuthKadiri247</a> &middot; <a href="https://www.youtube.com/watch?v=0s-_vfqU2fk" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="0s-_vfqU2fk" data-title="Expensive Rule">Watch here</button></div></div>
+<div class="movie-card"><img src="https://i.ytimg.com/vi/Hb3ZXDjL1_w/hqdefault.jpg" alt="Every Single Lifetime movie poster frame" loading="lazy"><div class="mc-body"><div class="mc-title">Every Single Lifetime</div><div class="mc-meta">Nigeria &middot; 2026 &middot; Christmas romance</div><div class="mc-syn">Naya has found the love of her life, but her family knows nothing about him. When they visit for Christmas determined to find her a suitable husband, she must fight for the man she loves. Starring Detola Jones and Chimsom Chuka.</div><div class="mc-by">From <a href="https://www.youtube.com/@OmoniOboliTv" target="_blank" rel="noopener">Omoni Oboli TV</a> &middot; <a href="https://www.youtube.com/watch?v=Hb3ZXDjL1_w" target="_blank" rel="noopener">Watch on YouTube</a></div><button class="watch-btn" type="button" data-yt="Hb3ZXDjL1_w" data-title="Every Single Lifetime">Watch here</button></div></div>
+  </div>
+
+  
+  <p class="radio-note">More films are added as producers open their official uploads for sharing. If you are an African filmmaker and want your film featured here, contact Lone Star Post through the About page.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg width="42" height="42" viewBox="0 0 56 56" aria-hidden="true"><rect x="0" y="0" width="56" height="56" rx="6" fill="#BF1E2D"></rect><polygon points="28,9 33.2,22.8 47.5,22.8 36,31.2 40.2,45 28,36.4 15.8,45 20,31.2 8.5,22.8 22.8,22.8" fill="#ffffff"></polygon></svg>
+          <p class="brand-name">LONE STAR POST</p>
+        </div>
+        <p>Lone Star Post is a news blog covering Liberia as it happens: politics, sports, crime, community life, and the lighter stories everyone talks about, plus news of Liberian communities around the world. Stories are reported from credited sources and written in our own words.</p>
+      </div>
+      <div>
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="crime.html">Crime</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="fun.html">Fun</a></li>
+          <li><a href="liberans-abroad.html">Liberians Abroad</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lone Star Post</h3>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact and news tips</a></li>
+          <li><a href="index.html">Today&rsquo;s top stories</a></li>
+          <li><a href="https://libtradehub.com" target="_blank" rel="noopener">LibTradeHub: Liberia&rsquo;s marketplace</a></li>
+          <li><a href="https://isaacexplains.com" target="_blank" rel="noopener">Isaac Explains: Scholarships and Immigration</a></li>
+          <li><a href="https://getlibconnect.com" target="_blank" rel="noopener">LibConnect: Meet Liberians</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-sign">From Monrovia to Liberians everywhere.</p>
+    <p class="footer-base">&copy; <span id="year">2026</span> Lone Star Post. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+var LSTV_MOVIES = [
+  { title: "The Woman in White", yt: "xcu63Oipn_w", by: "Base 2 Studios", country: "Liberia" },
+  { title: "Invest in My Heart", yt: "FUzxc0_3pg8", by: "RuthKadiri247", country: "Nigeria" },
+  { title: "Awaiting Grace", yt: "j31-LEWAgXs", by: "KKL TV", country: "Liberia" },
+  { title: "Bed of Thorns", yt: "7ps9PQNfApg", by: "SIR NELSON PRODUCTIONS", country: "Ghana" },
+  { title: "Weight of Gold", yt: "YxkVrLaovns", by: "Base 2 Studios", country: "Liberia" },
+  { title: "A Christmas Fairytale", yt: "D-eZz0IKrFk", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "Wrong Victim", yt: "75aXd_CjFz4", by: "KKL TV", country: "Liberia" },
+  { title: "Mr Mango Tango", yt: "gbNKLQVa5I8", by: "Base 2 Studios", country: "Liberia" },
+  { title: "The House Manager", yt: "srH_cKp_9CQ", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "More Than a Maid", yt: "NTgGR33HfIA", by: "KKL TV", country: "Liberia" },
+  { title: "Achoo Virus", yt: "kQCTtgyXJqg", by: "MRN-STUDIOS", country: "Ghana" },
+  { title: "Breaking of the Bush", yt: "IaH1AlK278g", by: "Frank Artus Tv", country: "Liberia" },
+  { title: "From Ashes to Flame", yt: "FhoqS0zfnrI", by: "Base 2 Studios", country: "Liberia" },
+  { title: "My Mother's Christmas Guest", yt: "VUzt40TJCKM", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "Street Husband", yt: "_g694Z2FXhs", by: "RuthKadiri247", country: "Nigeria" },
+  { title: "AGOO", yt: "La0Nkr1NFxk", by: "VORECINE", country: "Ghana" },
+  { title: "Like Mother Like Scar", yt: "oBkxgn-YoX4", by: "BOLAJI OGUNMOLA TV", country: "Nigeria" },
+  { title: "Sparks and Butterflies", yt: "szslxx18_0s", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "Hearts at Stake", yt: "kNo6ZAhoyC0", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "A Secret for the Season", yt: "lL4jB2KM514", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "Her Majesty", yt: "A7K5OyFZrdE", by: "RuthKadiri247", country: "Nigeria" },
+  { title: "Expensive Rule", yt: "0s-_vfqU2fk", by: "RuthKadiri247", country: "Nigeria" },
+  { title: "Every Single Lifetime", yt: "Hb3ZXDjL1_w", by: "Omoni Oboli TV", country: "Nigeria" }
+];
+var LSTV_LOOP_BLOCK = 3600, LSTV_MOVIE_BLOCK = 9000, LSTV_COMEDY_BLOCK = 3600, LSTV_CYCLE = LSTV_LOOP_BLOCK + LSTV_MOVIE_BLOCK + LSTV_COMEDY_BLOCK;
+
+document.querySelectorAll(".watch-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var id = btn.getAttribute("data-yt");
+    document.getElementById("movieFrame").src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+    var card = btn.closest(".movie-card");
+    document.getElementById("movieNowTitle").textContent = btn.getAttribute("data-title");
+    document.getElementById("movieNowSub").textContent = card.querySelector(".mc-meta").textContent + " \u00b7 " + card.querySelector(".mc-by").textContent.replace("From ", "from ").split(" \u00b7 ")[0];
+    document.getElementById("moviePlayer").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});
+
+function fmtTime(sec, tz) {
+  try {
+    return new Date(sec * 1000).toLocaleString("en-GB", { timeZone: tz, weekday: "short", hour: "numeric", minute: "2-digit", hour12: true });
+  } catch (e) { return ""; }
+}
+function renderSched() {
+  var now = Math.floor(Date.now() / 1000);
+  var cyc = Math.floor(now / LSTV_CYCLE);
+  var rows = [];
+  for (var k = 0; k < 6; k++) {
+    var c = cyc + k;
+    var start = c * LSTV_CYCLE + LSTV_LOOP_BLOCK;
+    var m = LSTV_MOVIES[c % LSTV_MOVIES.length];
+    var live = now >= start && now < start + LSTV_MOVIE_BLOCK;
+    rows.push('<div class="sc-row"><span class="sc-time">' + fmtTime(start, "Africa/Monrovia") + ' Liberia \u00b7 ' + fmtTime(start, "America/New_York") + ' ET</span><span class="sc-title">' + (live ? "<strong>ON NOW: </strong>" : "") + m.title + ' (' + m.country + '), from ' + m.by + '</span></div>');
+  }
+  document.getElementById("movieSched").innerHTML = rows.join("");
+}
+renderSched();
+setInterval(renderSched, 60000);
+</script>
+<script>
+  (function () {
+    var t = document.querySelector('.nav-toggle');
+    if (!t) return;
+    var nav = t.closest('.catnav');
+    t.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      t.innerHTML = open ? '&#10005; Close' : '&#9776; Menu';
+    });
+  })();
+</script>
+
+</body>
+</html>

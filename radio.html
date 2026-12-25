@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liberia Radio &amp; TV Live | Lone Star Post</title>
+<meta name="description" content="Watch Liberian TV live and listen to Liberian radio stations live online: KMTV, LNTV, Spoon TV, LBS Radio (ELBC), Hott FM, TOP FM and more, free on Lone Star Post.">
+<link rel="stylesheet" href="styles.css?v=20261207ft1">
+<link rel="icon" type="image/jpeg" href="assets/profile-official.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a204e">
+<link rel="apple-touch-icon" href="assets/radio-icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liberia Radio TV">
+<style>
+  .radio-hero { background:#0a204e; color:#fff; padding:26px 0 20px; }
+  .radio-hero h1 { margin:0 0 6px; font-size:1.7rem; line-height:1.2; }
+  .radio-hero p { margin:0; color:#d7e0f2; }
+  .radio-search { margin:18px 0 6px; }
+  .radio-search input { width:100%; box-sizing:border-box; padding:12px 14px; font-size:1rem; border:1px solid #c9d2e4; border-radius:10px; }
+  .radio-grid { display:grid; align-items:start; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px; margin:16px 0 110px; }
+  .station { border:1px solid #AFCBEE; border-radius:12px; padding:10px 12px; background:linear-gradient(180deg,#ffffff,#f2f6fd); display:flex; flex-direction:column; gap:8px; box-shadow:0 3px 8px rgba(10,32,78,.10), inset 0 1px 0 #ffffff; }
+  .station .s-name { font-weight:700; font-size:.98rem; color:#0a204e; line-height:1.25; }
+  .s-head { display:flex; align-items:center; gap:9px; }
+  .s-icon { flex:0 0 auto; width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#2f63b8 0%,#123a75 55%,#0a204e 100%); box-shadow:0 3px 0 #051230, 0 6px 10px rgba(10,20,40,.32), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -7px 10px rgba(0,0,0,.28); }
+  .s-icon svg { width:21px; height:21px; filter:drop-shadow(0 1px 1px rgba(0,0,0,.45)); }
+  .s-icon.radio { background:linear-gradient(145deg,#e8c766 0%,#c9a227 55%,#96771a 100%); box-shadow:0 3px 0 #6d5510, 0 6px 10px rgba(10,20,40,.30), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -7px 10px rgba(0,0,0,.22); }
+  .station .s-meta { color:#5a6580; font-size:.92rem; }
+  .station .s-cat { display:inline-block; font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; color:#8a6d1f; background:#f7ecd0; border-radius:20px; padding:2px 9px; width:max-content; }
+  .station .s-play { margin-top:0; display:flex; align-items:center; gap:10px; }
+  .play-btn { border:0; cursor:pointer; background:linear-gradient(180deg,#e03347 0%,#BF1E2D 55%,#9c1622 100%); color:#fff; font-weight:700; font-size:.88rem; border-radius:12px; padding:8px 16px; text-align:center; box-shadow:0 4px 0 #7d0d17, 0 7px 12px rgba(10,20,40,.30), inset 0 1px 0 rgba(255,255,255,.45); text-shadow:0 1px 2px rgba(0,0,0,.35); transition:transform .06s ease, box-shadow .06s ease; }
+  .play-btn:hover { background:linear-gradient(180deg,#ec4457 0%,#cc2434 55%,#a8161f 100%); }
+  .play-btn:active { transform:translateY(3px); box-shadow:0 1px 0 #7d0d17, 0 3px 6px rgba(10,20,40,.28), inset 0 1px 0 rgba(255,255,255,.35); }
+  .station.playing { border-color:#BF1E2D; box-shadow:0 0 0 2px rgba(191,30,45,.15); }
+  .station.playing .play-btn { background:linear-gradient(180deg,#1a4a8a 0%,#0a204e 60%,#061633 100%); box-shadow:0 4px 0 #04102a, 0 7px 12px rgba(10,20,40,.30), inset 0 1px 0 rgba(255,255,255,.35); }
+  .live-dot { display:none; width:9px; height:9px; border-radius:50%; background:#BF1E2D; animation:pulse 1.2s infinite; }
+  .station.playing .live-dot { display:inline-block; }
+  .s-status { font-size:.85rem; color:#5a6580; }
+  .s-status:empty { display:none; }
+  .s-status.err { color:#BF1E2D; }
+  @keyframes pulse { 0%{opacity:1} 50%{opacity:.3} 100%{opacity:1} }
+  .player-bar { position:fixed; left:0; right:0; bottom:0; background:#0a204e; color:#fff; padding:10px 0; box-shadow:0 -2px 12px rgba(0,0,0,.25); z-index:50; }
+  .player-inner { display:flex; align-items:center; gap:14px; }
+  .player-inner .p-btn { border:0; cursor:pointer; background:#BF1E2D; color:#fff; width:46px; height:46px; border-radius:50%; font-size:1.05rem; flex:0 0 auto; }
+  .player-inner .p-info { min-width:0; }
+  .player-inner .p-name { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .player-inner .p-sub { font-size:.85rem; color:#c9d4ea; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .player-inner input[type=range] { margin-left:auto; width:110px; accent-color:#e8c766; }
+  .radio-note { color:#5a6580; font-size:.92rem; margin:10px 0 0; }
+  .section-title { color:#0a204e; font-size:1.35rem; margin:28px 0 4px; }
+  .section-sub { color:#5a6580; margin:0 0 6px; }
+  .tv-player { position:relative; background:#000; border-radius:14px; overflow:hidden; margin:14px 0 4px; aspect-ratio:16/9; }
+  .tv-player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .tv-placeholder { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; color:#d7e0f2; padding:20px; }
+  .tv-placeholder .tv-big { font-size:1.15rem; font-weight:700; color:#fff; }
+  .tv-now { display:flex; align-items:center; gap:12px; margin:8px 0 0; }
+  .tv-now .tv-now-name { font-weight:700; color:#0a204e; }
+  .tv-stop { border:1px solid #c9d2e4; background:#fff; color:#0a204e; cursor:pointer; font-weight:700; font-size:.85rem; border-radius:20px; padding:6px 14px; }
+  .tv-stop:hover { border-color:#BF1E2D; color:#BF1E2D; }
+  .tv-grid { margin-bottom:8px; }
+  .station.watching { border-color:#BF1E2D; box-shadow:0 0 0 2px rgba(191,30,45,.15); }
+  .station.watching .play-btn { background:linear-gradient(180deg,#1a4a8a 0%,#0a204e 60%,#061633 100%); box-shadow:0 4px 0 #04102a, 0 7px 12px rgba(10,20,40,.30), inset 0 1px 0 rgba(255,255,255,.35); }
+  .station.watching .live-dot { display:inline-block; }
+  a.play-btn { text-decoration:none; display:inline-block; }
+  .watch-alt { margin-top:8px; font-size:.85rem; color:#5a6580; }
+  .lstv-player { position:relative; background:#000; border-radius:14px; overflow:hidden; margin:14px 0 4px; aspect-ratio:16/9; box-shadow:0 0 0 2px #c9a227, 0 10px 28px rgba(10,32,78,.28); }
+  .lstv-player video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; }
+  .lstv-player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .lstv-brand { position:absolute; top:10px; left:10px; z-index:3; background:rgba(10,32,78,.88); color:#e8c766; font-weight:800; letter-spacing:.06em; font-size:.95rem; padding:6px 12px; border-radius:8px; pointer-events:none; }
+  .lstv-badge { position:absolute; top:10px; right:10px; z-index:3; background:#BF1E2D; color:#fff; font-weight:700; letter-spacing:.06em; font-size:.62rem; padding:3px 8px; border-radius:6px; pointer-events:none; }
+  .lstv-sound { position:absolute; right:10px; bottom:10px; z-index:3; border:0; cursor:pointer; background:#e8c766; color:#0a204e; font-weight:800; font-size:.9rem; border-radius:24px; padding:10px 18px; box-shadow:0 4px 14px rgba(0,0,0,.35); }
+  .lstv-sound:hover { background:#d9b84a; }
+  .lstv-guide { background:#0a204e; color:#fff; border-radius:14px; padding:14px 16px; margin:10px 0 4px; display:flex; flex-direction:column; gap:6px; }
+  .lstv-guide .g-row { display:flex; gap:10px; align-items:baseline; min-width:0; }
+  .lstv-guide .g-label { flex:0 0 auto; font-size:.72rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:#e8c766; background:rgba(232,199,102,.12); border-radius:20px; padding:2px 9px; }
+  .lstv-guide .g-title { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lstv-guide .g-next .g-title { font-weight:400; color:#d7e0f2; }
+  .lstv-note { color:#5a6580; font-size:.92rem; margin:10px 0 0; }
+  .promo-ticker { position:absolute; left:0; right:0; bottom:0; z-index:6; background:rgba(10,32,78,.93); border-top:2px solid #c9a227; overflow:hidden; height:36px; display:flex; align-items:center; pointer-events:none; }
+  .promo-ticker .pt-track { display:inline-flex; white-space:nowrap; animation:ptScroll 48s linear infinite; will-change:transform; }
+  .promo-ticker .pt-text { color:#fff; font-weight:700; font-size:.92rem; letter-spacing:.02em; }
+  .promo-ticker .pt-text b { color:#e8c766; }
+  @keyframes ptScroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  #lstvPlayer .lstv-sound { bottom:48px; }
+
+  .promo { border-radius:14px; padding:18px; margin:18px 0 4px; color:#fff; background:#0a204e; box-shadow:0 8px 22px rgba(10,32,78,.18); }
+  .promo .p-kicker { font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#e8c766; }
+  .promo .p-title { font-size:1.3rem; font-weight:800; margin:4px 0 6px; line-height:1.25; }
+  .promo .p-text { color:#d7e0f2; margin:0 0 12px; max-width:640px; }
+  .promo .p-btn { display:inline-block; background:#BF1E2D; color:#fff; font-weight:700; border-radius:24px; padding:11px 22px; text-decoration:none; }
+  .promo .p-btn:hover { background:#9c1825; }
+  .promo .p-btn.gold { background:#e8c766; color:#0a204e; }
+  .promo .p-btn.gold:hover { background:#d9b84a; }
+  .promo .p-fine { font-size:.8rem; color:#aebadd; margin:10px 0 0; }
+
+  @media (max-width:560px){ .player-inner input[type=range]{ display:none; } }
+  @media (max-width:719px){
+    .radio-grid { grid-template-columns:repeat(2,1fr); gap:8px; margin:12px 0 100px; }
+    .station { padding:9px 10px; border-radius:10px; gap:7px; }
+    .station .s-name { font-size:.9rem; line-height:1.25; }
+    .s-icon { width:32px; height:32px; border-radius:9px; }
+    .s-icon svg { width:19px; height:19px; }
+    .station .s-play { margin-top:0; gap:7px; }
+    .play-btn { font-size:.8rem; padding:7px 13px; }
+    .s-status { font-size:.75rem; }
+  }
+  /* Phone fix (Dec 21, 2026): programme and station names were cut off with
+     an ellipsis on narrow screens; let them wrap instead. Presentation only. */
+  @media (max-width:719px){
+    .lstv-guide .g-title, .player-inner .p-name, .player-inner .p-sub { white-space:normal; overflow:visible; text-overflow:clip; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="brand">
+      <span class="brand-mark">
+        <img class="brand-logo" src="assets/profile-official.jpg" alt="Lone Star Post logo" width="56" height="56">
+      </span>
+      <div>
+        <p class="brand-name"><a href="index.html">LONE STAR POST</a></p>
+        <p class="tagline">Liberia news as it breaks.</p>
+      </div>
+    </div>
+    <div class="masthead-date">
+      Monrovia, Liberia<br>
+      News from home, and from Liberians everywhere
+    </div>
+      <a href="app.html" style="display:inline-block;margin-top:8px;background:#D9A419;color:#0A1C3A;font-weight:700;padding:8px 18px;border-radius:999px;text-decoration:none;">Open App</a>
+  </div>
+  <nav class="catnav" aria-label="Categories">
+    <div class="wrap">
+      <button class="nav-toggle" type="button" aria-expanded="false">&#9776; Menu</button>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="radio.html">Lone Star TV</a></li>
+        <li><a href="politics.html">Politics</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li><a href="crime.html">Crime</a></li>
+        <li><a href="community.html">Community</a></li>
+          <li><a href="jobs/index.html">Jobs</a></li>
+        <li><a href="spotlight.html">Spotlight</a></li>
+        <li><a href="fun.html">Fun</a></li>
+        <li><a href="liberans-abroad.html">Liberians Abroad</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<section class="radio-hero">
+  <div class="wrap">
+    <h1>Liberia Radio &amp; TV, Live</h1>
+    <p>Watch Liberian television live and listen to Liberian radio stations live, free, right here on Lone Star Post. Tap a TV station to watch, or a radio station to listen. More stations are added as their online streams are verified.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <h2 class="section-title">Lone Star TV</h2>
+  <p class="section-sub">Our own television channel, broadcasting around the clock: news reports, shows and explainers from Lone Star Post and Isaac Explains, playing in a continuous loop. Everyone who opens this page watches the same broadcast at the same moment, just like a real TV station. Every round now opens with our featured broadcast: the full Isaac Explains live stream of December 11, 2026, all services explained. The loop then runs in one-hour rounds. After each round, Movie Time takes over the channel with a full African feature film, and then Comedy Time brings the laughs with Akpan and Oduma from wapTV. See the <a href="movies.html">Movies page</a> for the full catalogue and showtimes.</p>
+  <div class="lstv-player" id="lstvPlayer">
+    <video id="lstvVideo" playsinline muted autoplay preload="auto" aria-label="Lone Star TV channel player"></video>
+    <iframe id="lstvLiveFrame" title="Lone Star TV live broadcast" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
+    <iframe id="lstvFeaturedFrame" title="Lone Star TV featured broadcast" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
+    <iframe id="lstvMovieFrame" title="Lone Star TV Movie Time" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
+    <iframe id="lstvComedyFrame" title="Lone Star TV Comedy Time" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
+    <div class="lstv-brand">LONE STAR TV</div>
+    <div class="lstv-badge" id="lstvBadge">24/7</div>
+    <button class="lstv-sound" id="lstvSound" type="button">Tap for sound</button>
+    <div class="promo-ticker" aria-hidden="true"><div class="pt-track"><span class="pt-text"><b>ISAAC EXPLAINS:</b> Study Abroad, Scholarships and Immigration. Start your application at isaacexplains.com &nbsp;&#8226;&nbsp; <b>LIBTRADEHUB:</b> Buy, Sell and Hire across Liberia at libtradehub.com &nbsp;&#8226;&nbsp; <b>LIBCONNECT:</b> Liberians are meeting at getlibconnect.com &nbsp;&#8226;&nbsp; <b>MOVIE TIME:</b> Full African movies play on Lone Star TV between the loops &nbsp;&#8226;&nbsp; <b>COMEDY TIME:</b> Akpan and Oduma comedy plays on Lone Star TV after Movie Time &nbsp;&#8226;&nbsp; Follow <b>LONE STAR POST</b> for breaking news, sports and stories all day &nbsp;&#8226;&nbsp; </span><span class="pt-text"><b>ISAAC EXPLAINS:</b> Study Abroad, Scholarships and Immigration. Start your application at isaacexplains.com &nbsp;&#8226;&nbsp; <b>LIBTRADEHUB:</b> Buy, Sell and Hire across Liberia at libtradehub.com &nbsp;&#8226;&nbsp; <b>LIBCONNECT:</b> Liberians are meeting at getlibconnect.com &nbsp;&#8226;&nbsp; <b>MOVIE TIME:</b> Full African movies play on Lone Star TV between the loops &nbsp;&#8226;&nbsp; <b>COMEDY TIME:</b> Akpan and Oduma comedy plays on Lone Star TV after Movie Time &nbsp;&#8226;&nbsp; Follow <b>LONE STAR POST</b> for breaking news, sports and stories all day &nbsp;&#8226;&nbsp; </span></div></div>
+  </div>
+  <div class="lstv-guide" id="lstvGuide">
+    <div class="g-row"><span class="g-label">Now playing</span><span class="g-title" id="lstvNow">Loading the channel...</span></div>
+    <div class="g-row g-next"><span class="g-label">Up next</span><span class="g-title" id="lstvNext"></span></div>
+    <div class="g-row g-next"><span class="g-label">After that</span><span class="g-title" id="lstvAfter"></span></div>
+  </div>
+  <p class="lstv-note">Lone Star TV is on air day and night, and when we broadcast live, the live show takes over this channel automatically. Movie Time films and Comedy Time episodes stream from the official YouTube channels of their producers, who keep full ownership of their work.</p>
+
+  <h2 class="section-title" id="county-meet">National County Sports Meet 2026</h2>
+  <p class="section-sub">The County Meet final is set at the SKD Sports Complex. Nimba beat Grand Bassa 3-0 and Bong beat Bomi 4-1 in the semi finals on Wednesday, December 23, so Nimba meet Bong in the final on Sunday, December 27 at 6:00 PM, Liberia time. Every game streams live on the official Intel Sports TV stream (an Intel Sports account is needed to watch).</p>
+  <p><a class="btn" href="https://intelsports.tv/live" target="_blank" rel="noopener">Watch the County Meet live</a></p>
+  <h3>Road to the Final</h3>
+<svg viewBox="0 0 1000 520" style="width:100%;height:auto;display:block" role="img" aria-label="County Meet road to the final bracket" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1000" height="520" rx="14" fill="#0a2547"/>
+<text x="500" y="40" font-size="29" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">ROAD TO THE FINAL</text>
+<text x="500" y="64" font-size="14" font-weight="700" fill="#c9a227" text-anchor="middle" letter-spacing="3">NATIONAL COUNTY SPORTS MEET</text>
+<rect x="30.0" y="82" width="150" height="28" rx="6" fill="#1d6fb8"/><text x="105" y="102" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">QUARTER FINALS</text><rect x="265.0" y="82" width="130" height="28" rx="6" fill="#1d6fb8"/><text x="330" y="102" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">SEMI FINALS</text><rect x="605.0" y="82" width="130" height="28" rx="6" fill="#1d6fb8"/><text x="670" y="102" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">SEMI FINALS</text><rect x="820.0" y="82" width="150" height="28" rx="6" fill="#1d6fb8"/><text x="895" y="102" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">QUARTER FINALS</text>
+<path d="M202 171 H219 V276 H233" stroke="#7fb2dd" stroke-width="3" fill="none"/>
+<path d="M202 381 H219 V276 H233" stroke="#7fb2dd" stroke-width="3" fill="none"/>
+<path d="M798 171 H781 V276 H767" stroke="#7fb2dd" stroke-width="3" fill="none"/>
+<path d="M798 381 H781 V276 H767" stroke="#7fb2dd" stroke-width="3" fill="none"/>
+<path d="M330 345 V426 H388" stroke="#7fb2dd" stroke-width="3" fill="none"/>
+<path d="M670 345 V426 H612" stroke="#7fb2dd" stroke-width="3" fill="none"/>
+<g>
+<rect x="10" y="120" width="190" height="106" rx="9" fill="#ffffff"/>
+<g>
+<image href="assets/flags/nimba.png" x="12" y="122" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="12" y="152" width="186" height="21" fill="#fdf3d7"/>
+<text x="20" y="167" font-size="14.5" font-weight="800" fill="#12212f">Nimba</text>
+<text x="190" y="167" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">2</text>
+</g>
+<g>
+<image href="assets/flags/lofa.png" x="12" y="173" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="12" y="203" width="186" height="21" fill="#ffffff"/>
+<text x="20" y="218" font-size="14.5" font-weight="600" fill="#12212f">Lofa</text>
+<text x="190" y="218" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">1</text>
+</g>
+</g><g>
+<rect x="10" y="330" width="190" height="106" rx="9" fill="#ffffff"/>
+<g>
+<image href="assets/flags/grand-bassa.png" x="12" y="332" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="12" y="362" width="186" height="21" fill="#fdf3d7"/>
+<text x="20" y="377" font-size="14.5" font-weight="800" fill="#12212f">Grand Bassa</text>
+<text x="190" y="377" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">4</text>
+</g>
+<g>
+<image href="assets/flags/river-gee.png" x="12" y="383" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="12" y="413" width="186" height="21" fill="#ffffff"/>
+<text x="20" y="428" font-size="14.5" font-weight="600" fill="#12212f">River Gee</text>
+<text x="190" y="428" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">1</text>
+</g>
+</g><g>
+<rect x="235" y="225" width="190" height="106" rx="9" fill="#ffffff"/>
+<g>
+<image href="assets/flags/nimba.png" x="237" y="227" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="237" y="257" width="186" height="21" fill="#fdf3d7"/>
+<text x="245" y="272" font-size="14.5" font-weight="800" fill="#12212f">Nimba</text>
+<text x="415" y="272" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">3</text>
+</g>
+<g>
+<image href="assets/flags/grand-bassa.png" x="237" y="278" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="237" y="308" width="186" height="21" fill="#ffffff"/>
+<text x="245" y="323" font-size="14.5" font-weight="600" fill="#12212f">Grand Bassa</text>
+<text x="415" y="323" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">0</text>
+</g>
+</g><g>
+<rect x="575" y="225" width="190" height="106" rx="9" fill="#ffffff"/>
+<g>
+<image href="assets/flags/bomi.png" x="577" y="227" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="577" y="257" width="186" height="21" fill="#ffffff"/>
+<text x="585" y="272" font-size="14.5" font-weight="600" fill="#12212f">Bomi</text>
+<text x="755" y="272" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">1</text>
+</g>
+<g>
+<image href="assets/flags/bong.png" x="577" y="278" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="577" y="308" width="186" height="21" fill="#fdf3d7"/>
+<text x="585" y="323" font-size="14.5" font-weight="800" fill="#12212f">Bong</text>
+<text x="755" y="323" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">4</text>
+</g>
+</g><g>
+<rect x="800" y="120" width="190" height="106" rx="9" fill="#ffffff"/>
+<g>
+<image href="assets/flags/maryland.png" x="802" y="122" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="802" y="152" width="186" height="21" fill="#ffffff"/>
+<text x="810" y="167" font-size="14.5" font-weight="600" fill="#12212f">Maryland</text>
+<text x="980" y="167" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">2</text>
+</g>
+<g>
+<image href="assets/flags/bomi.png" x="802" y="173" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="802" y="203" width="186" height="21" fill="#fdf3d7"/>
+<text x="810" y="218" font-size="14.5" font-weight="800" fill="#12212f">Bomi</text>
+<text x="980" y="218" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">3</text>
+</g>
+</g><g>
+<rect x="800" y="330" width="190" height="106" rx="9" fill="#ffffff"/>
+<g>
+<image href="assets/flags/grand-kru.png" x="802" y="332" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="802" y="362" width="186" height="21" fill="#ffffff"/>
+<text x="810" y="377" font-size="14.5" font-weight="600" fill="#12212f">Grand Kru</text>
+<text x="980" y="377" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">3</text>
+</g>
+<g>
+<image href="assets/flags/bong.png" x="802" y="383" width="186" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="802" y="413" width="186" height="21" fill="#fdf3d7"/>
+<text x="810" y="428" font-size="14.5" font-weight="800" fill="#12212f">Bong</text>
+<text x="980" y="428" font-size="15" font-weight="800" fill="#0d2b45" text-anchor="end">3</text>
+</g>
+</g>
+<text x="105" y="240" font-size="13" fill="#bcd0e4" text-anchor="middle">Sat, Dec 19, SKD</text>
+<text x="105" y="450" font-size="13" fill="#bcd0e4" text-anchor="middle">Sat, Dec 19, SKD</text>
+<text x="895" y="240" font-size="13" fill="#bcd0e4" text-anchor="middle">Sun, Dec 20, SKD</text>
+<text x="895" y="450" font-size="13" fill="#bcd0e4" text-anchor="middle">Bong won 3-1 on penalties</text>
+<text x="330" y="360" font-size="13.5" fill="#bcd0e4" text-anchor="middle">Wed, Dec 23, 5:00 PM, SKD</text>
+<text x="670" y="360" font-size="13.5" fill="#bcd0e4" text-anchor="middle">Wed, Dec 23, 7:00 PM, SKD</text>
+<text x="500" y="112" font-size="20" fill="#c9a227" text-anchor="middle">&#9733;</text>
+<rect x="408" y="120" width="184" height="52" rx="10" fill="none" stroke="#c9a227" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="500" y="143" font-size="16" font-weight="800" fill="#c9a227" text-anchor="middle" letter-spacing="2">CHAMPION</text>
+<text x="500" y="163" font-size="12.5" font-weight="700" fill="#c9a227" text-anchor="middle" letter-spacing="1">TO BE DECIDED</text>
+<text x="500" y="252" font-size="72" text-anchor="middle">&#127942;</text>
+<rect x="450.0" y="272" width="100" height="28" rx="6" fill="#1d6fb8"/><text x="500" y="292" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">FINAL</text>
+<g>
+<rect x="388" y="372" width="224" height="108" rx="9" fill="#ffffff"/>
+<g>
+<image href="assets/flags/nimba.png" x="390" y="374" width="220" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="390" y="404" width="220" height="21" fill="#ffffff"/>
+<text x="398" y="419" font-size="14.5" font-weight="600" fill="#12212f">Nimba</text>
+</g>
+<g>
+<image href="assets/flags/bong.png" x="390" y="427" width="220" height="30" preserveAspectRatio="xMidYMid slice"/>
+<rect x="390" y="457" width="220" height="21" fill="#ffffff"/>
+<text x="398" y="472" font-size="14.5" font-weight="600" fill="#12212f">Bong</text>
+</g>
+</g>
+<text x="500" y="500" font-size="13.5" fill="#bcd0e4" text-anchor="middle">Sun, Dec 27, 6:00 PM &#183; SKD Sports Complex</text>
+</svg>
+<p class="lstv-note">Quarter final and semi final results and the final fixture from the official National County Sports Meet service, liberiacountymeet.com, checked Wednesday night, December 23: Nimba 3-0 Grand Bassa (semi final 1, match fb-5-1) and Bomi 1-4 Bong (semi final 2, match fb-5-2), final Nimba v Bong on Sunday, December 27 at 6:00 PM. Official live stream: Intel Sports TV, with the Ministry of Youth and Sports and the Liberia Broadcasting System.</p>
+
+<h2 class="section-title" id="premier-league">English Premier League 2026/27</h2>
+  <p class="section-sub">Arsenal will spend Christmas on top of the Premier League after matchweek 16, six points clear of Manchester City, with Manchester United bottom. Aston Villa completed the round on Monday with a 2-0 win at Chelsea, a result that lifted Villa to seventh and left Chelsea tenth. Follow the latest results and the full table here, updated after every round of matches.</p>
+  <h3>Matchweek 16 results</h3>
+  <ul>
+    <li><strong>Saturday, December 19:</strong> Brentford 1-4 Newcastle United; Manchester City 2-1 Hull City; Leeds United 3-0 Fulham; Bournemouth 1-1 Coventry City; Liverpool 2-1 Tottenham Hotspur</li>
+    <li><strong>Sunday, December 20:</strong> Brighton &amp; Hove Albion 4-0 Ipswich Town; Nottingham Forest 2-1 Everton; Sunderland 2-2 Crystal Palace; Arsenal 3-2 Manchester United</li>
+    <li><strong>Monday, December 21:</strong> Chelsea 0-2 Aston Villa</li>
+  </ul>
+  <p class="lstv-note">Results checked Monday night, December 21, 2026. Top scorer so far: Erling Haaland (Manchester City) with 15 goals.</p>
+  <h3>Premier League standings</h3>
+  <table style="width:100%;max-width:560px;border-collapse:collapse;font-size:.95rem">
+<tr style="background:#0d2b45;color:#fff"><th style="text-align:left;padding:6px 8px">Pos</th><th style="text-align:left;padding:6px 8px">Club</th><th style="padding:6px 8px">P</th><th style="padding:6px 8px">W</th><th style="padding:6px 8px">D</th><th style="padding:6px 8px">L</th><th style="padding:6px 8px">GD</th><th style="padding:6px 8px">Pts</th></tr>
+<tr><td style="padding:5px 8px">1</td><td style="padding:5px 8px">Arsenal</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">11</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">+14</td><td style="text-align:center;padding:5px 8px"><strong>37</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">2</td><td style="padding:5px 8px">Manchester City</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">9</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">+11</td><td style="text-align:center;padding:5px 8px"><strong>31</strong></td></tr>
+<tr><td style="padding:5px 8px">3</td><td style="padding:5px 8px">Brighton &amp; Hove Albion</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">9</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">+21</td><td style="text-align:center;padding:5px 8px"><strong>30</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">4</td><td style="padding:5px 8px">Liverpool</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">8</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">+7</td><td style="text-align:center;padding:5px 8px"><strong>29</strong></td></tr>
+<tr><td style="padding:5px 8px">5</td><td style="padding:5px 8px">Leeds United</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">7</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">+10</td><td style="text-align:center;padding:5px 8px"><strong>27</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">6</td><td style="padding:5px 8px">Brentford</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">7</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">+12</td><td style="text-align:center;padding:5px 8px"><strong>25</strong></td></tr>
+<tr><td style="padding:5px 8px">7</td><td style="padding:5px 8px">Aston Villa</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">7</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">+6</td><td style="text-align:center;padding:5px 8px"><strong>25</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">8</td><td style="padding:5px 8px">Newcastle United</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">7</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">+4</td><td style="text-align:center;padding:5px 8px"><strong>25</strong></td></tr>
+<tr><td style="padding:5px 8px">9</td><td style="padding:5px 8px">Hull City</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">+6</td><td style="text-align:center;padding:5px 8px"><strong>24</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">10</td><td style="padding:5px 8px">Chelsea</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">7</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">7</td><td style="text-align:center;padding:5px 8px">+1</td><td style="text-align:center;padding:5px 8px"><strong>23</strong></td></tr>
+<tr><td style="padding:5px 8px">11</td><td style="padding:5px 8px">Bournemouth</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px"><strong>23</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">12</td><td style="padding:5px 8px">Tottenham Hotspur</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px"><strong>20</strong></td></tr>
+<tr><td style="padding:5px 8px">13</td><td style="padding:5px 8px">Nottingham Forest</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">-4</td><td style="text-align:center;padding:5px 8px"><strong>18</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">14</td><td style="padding:5px 8px">Everton</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">-5</td><td style="text-align:center;padding:5px 8px"><strong>18</strong></td></tr>
+<tr><td style="padding:5px 8px">15</td><td style="padding:5px 8px">Coventry City</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">10</td><td style="text-align:center;padding:5px 8px">-17</td><td style="text-align:center;padding:5px 8px"><strong>16</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">16</td><td style="padding:5px 8px">Sunderland</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">8</td><td style="text-align:center;padding:5px 8px">-11</td><td style="text-align:center;padding:5px 8px"><strong>14</strong></td></tr>
+<tr><td style="padding:5px 8px">17</td><td style="padding:5px 8px">Fulham</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">7</td><td style="text-align:center;padding:5px 8px">7</td><td style="text-align:center;padding:5px 8px">-8</td><td style="text-align:center;padding:5px 8px"><strong>13</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">18</td><td style="padding:5px 8px">Crystal Palace</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">10</td><td style="text-align:center;padding:5px 8px">-16</td><td style="text-align:center;padding:5px 8px"><strong>12</strong></td></tr>
+<tr><td style="padding:5px 8px">19</td><td style="padding:5px 8px">Ipswich Town</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">10</td><td style="text-align:center;padding:5px 8px">-17</td><td style="text-align:center;padding:5px 8px"><strong>12</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">20</td><td style="padding:5px 8px">Manchester United</td><td style="text-align:center;padding:5px 8px">16</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">9</td><td style="text-align:center;padding:5px 8px">-14</td><td style="text-align:center;padding:5px 8px"><strong>11</strong></td></tr>
+</table>
+  <p class="lstv-note">Places 1 to 4 qualify for the Champions League league phase, 5th place for the Europa League league phase, and places 18 to 20 are relegated to the Championship.</p>
+
+  <h2 class="section-title" id="champions-league">UEFA Champions League 2026/27</h2>
+  <p class="section-sub">Real Madrid are perfect at the top of the Champions League league phase after matchday 6, the only club with six wins from six. The league phase resumes with matchday 7 on January 19 and 20, 2027, and ends with matchday 8 on January 27. Follow the latest results and the full 36-club table here.</p>
+  <h3>Matchday 6 results, December 8 and 9, 2026</h3>
+  <ul>
+    <li><strong>Tuesday, December 8:</strong> Viking 3-2 Feyenoord; Villarreal 4-2 Sabah; AEK Athens 3-3 Galatasaray; Roma 0-0 Sporting CP; Aston Villa 1-1 Paris Saint-Germain; Barcelona 2-1 Manchester City; Bayern Munich 3-5 Slavia Prague; Manchester United 1-1 RB Leipzig; Napoli 2-1 Club Brugge</li>
+    <li><strong>Wednesday, December 9:</strong> Real Betis 0-0 Como; Slovan Bratislava 0-3 Shakhtar Donetsk; Arsenal 2-4 Real Madrid; Borussia Dortmund 2-1 Inter; Lens 4-0 Bodo/Glimt; Liverpool 1-2 Porto; PSV Eindhoven 1-1 Atletico Madrid; VfB Stuttgart 0-1 Lille; LASK 2-2 Fenerbahce</li>
+  </ul>
+  <p class="lstv-note">Results from matchday 6, checked December 20, 2026.</p>
+  <h3>Champions League league phase standings</h3>
+  <table style="width:100%;max-width:560px;border-collapse:collapse;font-size:.95rem">
+<tr style="background:#0d2b45;color:#fff"><th style="text-align:left;padding:6px 8px">Pos</th><th style="text-align:left;padding:6px 8px">Club</th><th style="padding:6px 8px">P</th><th style="padding:6px 8px">W</th><th style="padding:6px 8px">D</th><th style="padding:6px 8px">L</th><th style="padding:6px 8px">GD</th><th style="padding:6px 8px">Pts</th></tr>
+<tr><td style="padding:5px 8px">1</td><td style="padding:5px 8px">Real Madrid</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">+12</td><td style="text-align:center;padding:5px 8px"><strong>18</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">2</td><td style="padding:5px 8px">Barcelona</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">+12</td><td style="text-align:center;padding:5px 8px"><strong>15</strong></td></tr>
+<tr><td style="padding:5px 8px">3</td><td style="padding:5px 8px">Paris Saint-Germain</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">+15</td><td style="text-align:center;padding:5px 8px"><strong>14</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">4</td><td style="padding:5px 8px">Como</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">+14</td><td style="text-align:center;padding:5px 8px"><strong>13</strong></td></tr>
+<tr><td style="padding:5px 8px">5</td><td style="padding:5px 8px">Real Betis</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">+4</td><td style="text-align:center;padding:5px 8px"><strong>13</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">6</td><td style="padding:5px 8px">Borussia Dortmund</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">+3</td><td style="text-align:center;padding:5px 8px"><strong>13</strong></td></tr>
+<tr><td style="padding:5px 8px">7</td><td style="padding:5px 8px">Liverpool</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">+6</td><td style="text-align:center;padding:5px 8px"><strong>12</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">8</td><td style="padding:5px 8px">Sporting CP</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">+4</td><td style="text-align:center;padding:5px 8px"><strong>11</strong></td></tr>
+<tr><td style="padding:5px 8px">9</td><td style="padding:5px 8px">Arsenal</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">+3</td><td style="text-align:center;padding:5px 8px"><strong>11</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">10</td><td style="padding:5px 8px">Aston Villa</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">+5</td><td style="text-align:center;padding:5px 8px"><strong>10</strong></td></tr>
+<tr><td style="padding:5px 8px">11</td><td style="padding:5px 8px">Manchester City</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">+4</td><td style="text-align:center;padding:5px 8px"><strong>10</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">12</td><td style="padding:5px 8px">Galatasaray</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px"><strong>10</strong></td></tr>
+<tr><td style="padding:5px 8px">13</td><td style="padding:5px 8px">Inter</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">+3</td><td style="text-align:center;padding:5px 8px"><strong>9</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">14</td><td style="padding:5px 8px">Porto</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">+1</td><td style="text-align:center;padding:5px 8px"><strong>9</strong></td></tr>
+<tr><td style="padding:5px 8px">15</td><td style="padding:5px 8px">Club Brugge</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px"><strong>9</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">16</td><td style="padding:5px 8px">Villarreal</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">-3</td><td style="text-align:center;padding:5px 8px"><strong>9</strong></td></tr>
+<tr><td style="padding:5px 8px">17</td><td style="padding:5px 8px">Fenerbahce</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">-4</td><td style="text-align:center;padding:5px 8px"><strong>9</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">18</td><td style="padding:5px 8px">Bayern Munich</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">+4</td><td style="text-align:center;padding:5px 8px"><strong>8</strong></td></tr>
+<tr><td style="padding:5px 8px">19</td><td style="padding:5px 8px">Atletico Madrid</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">+1</td><td style="text-align:center;padding:5px 8px"><strong>8</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">20</td><td style="padding:5px 8px">Manchester United</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px"><strong>8</strong></td></tr>
+<tr><td style="padding:5px 8px">21</td><td style="padding:5px 8px">Shakhtar Donetsk</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">+2</td><td style="text-align:center;padding:5px 8px"><strong>7</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">22</td><td style="padding:5px 8px">LASK</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px"><strong>7</strong></td></tr>
+<tr><td style="padding:5px 8px">23</td><td style="padding:5px 8px">VfB Stuttgart</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px"><strong>7</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">24</td><td style="padding:5px 8px">Viking</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">-2</td><td style="text-align:center;padding:5px 8px"><strong>7</strong></td></tr>
+<tr><td style="padding:5px 8px">25</td><td style="padding:5px 8px">Napoli</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">-4</td><td style="text-align:center;padding:5px 8px"><strong>7</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">26</td><td style="padding:5px 8px">RB Leipzig</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">-4</td><td style="text-align:center;padding:5px 8px"><strong>7</strong></td></tr>
+<tr><td style="padding:5px 8px">27</td><td style="padding:5px 8px">Lille</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">-4</td><td style="text-align:center;padding:5px 8px"><strong>7</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">28</td><td style="padding:5px 8px">Bodo/Glimt</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">-8</td><td style="text-align:center;padding:5px 8px"><strong>7</strong></td></tr>
+<tr><td style="padding:5px 8px">29</td><td style="padding:5px 8px">Roma</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">+2</td><td style="text-align:center;padding:5px 8px"><strong>6</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">30</td><td style="padding:5px 8px">Lens</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">-10</td><td style="text-align:center;padding:5px 8px"><strong>6</strong></td></tr>
+<tr><td style="padding:5px 8px">31</td><td style="padding:5px 8px">PSV Eindhoven</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">2</td><td style="text-align:center;padding:5px 8px">3</td><td style="text-align:center;padding:5px 8px">-5</td><td style="text-align:center;padding:5px 8px"><strong>5</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">32</td><td style="padding:5px 8px">Slavia Prague</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">-3</td><td style="text-align:center;padding:5px 8px"><strong>4</strong></td></tr>
+<tr><td style="padding:5px 8px">33</td><td style="padding:5px 8px">AEK Athens</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">4</td><td style="text-align:center;padding:5px 8px">-7</td><td style="text-align:center;padding:5px 8px"><strong>4</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">34</td><td style="padding:5px 8px">Feyenoord</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">-9</td><td style="text-align:center;padding:5px 8px"><strong>3</strong></td></tr>
+<tr><td style="padding:5px 8px">35</td><td style="padding:5px 8px">Sabah</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">1</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">5</td><td style="text-align:center;padding:5px 8px">-11</td><td style="text-align:center;padding:5px 8px"><strong>3</strong></td></tr>
+<tr style="background:#f2f5f8"><td style="padding:5px 8px">36</td><td style="padding:5px 8px">Slovan Bratislava</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">0</td><td style="text-align:center;padding:5px 8px">6</td><td style="text-align:center;padding:5px 8px">-21</td><td style="text-align:center;padding:5px 8px"><strong>0</strong></td></tr>
+</table>
+  <p class="lstv-note">The top 8 go straight to the Round of 16. Places 9 to 24 enter the knockout playoffs in February 2027. Places 25 to 36 are out, with no drop into the Europa League. The final is on June 5, 2027 at the Estadio Metropolitano in Madrid.</p>
+
+  <h2 class="section-title">Liberia TV, Live</h2>
+  <p class="section-sub">Liberian television, live on this page where the station streams online. Choose a station below and it plays in the viewer. Stations that only broadcast on Facebook or on their own player are marked, with a button that takes you straight there.</p>
+  <div class="tv-player" id="tvPlayer">
+    <div class="tv-placeholder" id="tvPlaceholder">
+      <div class="tv-big">Liberia TV, Live</div>
+      <div>Choose a TV station below to start watching.</div>
+    </div>
+    <iframe id="tvFrame" title="Liberia TV live player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
+    <div class="promo-ticker" aria-hidden="true"><div class="pt-track"><span class="pt-text"><b>ISAAC EXPLAINS:</b> Study Abroad, Scholarships and Immigration. Start your application at isaacexplains.com &nbsp;&#8226;&nbsp; <b>LIBTRADEHUB:</b> Buy, Sell and Hire across Liberia at libtradehub.com &nbsp;&#8226;&nbsp; <b>LIBCONNECT:</b> Liberians are meeting at getlibconnect.com &nbsp;&#8226;&nbsp; <b>MOVIE TIME:</b> Full African movies play on Lone Star TV between the loops &nbsp;&#8226;&nbsp; <b>COMEDY TIME:</b> Akpan and Oduma comedy plays on Lone Star TV after Movie Time &nbsp;&#8226;&nbsp; Follow <b>LONE STAR POST</b> for breaking news, sports and stories all day &nbsp;&#8226;&nbsp; </span><span class="pt-text"><b>ISAAC EXPLAINS:</b> Study Abroad, Scholarships and Immigration. Start your application at isaacexplains.com &nbsp;&#8226;&nbsp; <b>LIBTRADEHUB:</b> Buy, Sell and Hire across Liberia at libtradehub.com &nbsp;&#8226;&nbsp; <b>LIBCONNECT:</b> Liberians are meeting at getlibconnect.com &nbsp;&#8226;&nbsp; <b>MOVIE TIME:</b> Full African movies play on Lone Star TV between the loops &nbsp;&#8226;&nbsp; <b>COMEDY TIME:</b> Akpan and Oduma comedy plays on Lone Star TV after Movie Time &nbsp;&#8226;&nbsp; Follow <b>LONE STAR POST</b> for breaking news, sports and stories all day &nbsp;&#8226;&nbsp; </span></div></div>
+  </div>
+  <div class="tv-now" id="tvNow" hidden>
+    <span class="tv-now-name" id="tvNowName"></span>
+    <button class="tv-stop" id="tvStop" type="button">Stop</button>
+  </div>
+  <div class="radio-grid tv-grid" id="tvGrid"></div>
+  <p class="radio-note">Live TV uses more data than radio. Wi-Fi is recommended for long viewing. If a channel shows a message that it is not live, that station is off air at that moment; its shows return on its own schedule.</p>
+
+  <h2 class="section-title" id="international-tv">International TV, Live</h2>
+  <p class="section-sub">The world's big news channels and Africa's biggest television stations, live. Choose a station and it plays in the viewer above, or opens the station's own live page.</p>
+  <div class="radio-grid tv-grid" id="intlTvGrid"></div>
+  <p class="radio-note">International channels stream from their own official players. If a channel is not live at this moment, its live page shows its latest broadcasts.</p>
+
+  <h2 class="section-title">Liberia Radio, Live</h2>
+  <div class="radio-search">
+    <input type="search" id="stationSearch" placeholder="Search stations, towns or counties..." aria-label="Search stations">
+  </div>
+  <p class="radio-note" id="stationCount"></p>
+  <div class="radio-grid" id="stationGrid"></div>
+  <p class="radio-note"><strong>Keep Liberia Radio &amp; TV on your phone like an app:</strong> open your browser menu and tap "Add to Home Screen" (on iPhone, tap Share, then "Add to Home Screen"). The Lone Star Post icon will sit on your home screen and the page opens full screen, no download needed.</p>
+  <p class="radio-note">Streams are provided by the stations themselves over the internet. If a station does not start, its stream may be off air at that moment; please try again later. Listening uses your data connection, so Wi-Fi is recommended for long listening.</p>
+
+  <h2 class="section-title" id="international-radio">International Radio, Live</h2>
+  <p class="section-sub">Big radio stations from around the world and across Africa: the BBC World Service, Ghana, Nigeria, Kenya and South Africa's leading stations, all live.</p>
+  <p class="radio-note" id="intlStationCount"></p>
+  <div class="radio-grid" id="intlStationGrid"></div>
+  <p class="radio-note">International stations stream from their own services over the internet. Every stream here was tested and confirmed working before it was added.</p>
+</main>
+
+<section style="background:#0d2b45;color:#fff;border-radius:14px;padding:18px;margin:22px 0 6px">
+  <h2 style="margin:0 0 8px;color:#e8c766;font-size:1.15rem">Looking to hire, or looking for customers?</h2>
+  <p style="margin:0;line-height:1.65">LibTradeHub is Liberia&rsquo;s marketplace for skills, services and items. Find a provider near you, or post your own service free and let customers find you. <a href="https://libtradehub.com" target="_blank" rel="noopener" style="color:#e8c766;font-weight:700">Visit libtradehub.com</a></p>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg width="42" height="42" viewBox="0 0 56 56" aria-hidden="true"><rect x="0" y="0" width="56" height="56" rx="6" fill="#BF1E2D"></rect><polygon points="28,9 33.2,22.8 47.5,22.8 36,31.2 40.2,45 28,36.4 15.8,45 20,31.2 8.5,22.8 22.8,22.8" fill="#ffffff"></polygon></svg>
+          <p class="brand-name">LONE STAR POST</p>
+        </div>
+        <p>Lone Star Post is a news blog covering Liberia as it happens: politics, sports, crime, community life, and the lighter stories everyone talks about, plus news of Liberian communities around the world. Stories are reported from credited sources and written in our own words.</p>
+      </div>
+      <div>
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="crime.html">Crime</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="fun.html">Fun</a></li>
+          <li><a href="liberans-abroad.html">Liberians Abroad</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lone Star Post</h3>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact and news tips</a></li>
+          <li><a href="index.html">Today&rsquo;s top stories</a></li>
+          <li><a href="https://libtradehub.com" target="_blank" rel="noopener">LibTradeHub: Liberia&rsquo;s marketplace</a></li>
+          <li><a href="https://isaacexplains.com" target="_blank" rel="noopener">Isaac Explains: Scholarships and Immigration</a></li>
+          <li><a href="https://getlibconnect.com" target="_blank" rel="noopener">LibConnect: Meet Liberians</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-sign">From Monrovia to Liberians everywhere.</p>
+    <p class="footer-base">&copy; <span id="year">2026</span> Lone Star Post. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="player-bar" id="playerBar" hidden>
+  <div class="wrap player-inner">
+    <button class="p-btn" id="barToggle" aria-label="Play or pause">&#10074;&#10074;</button>
+    <div class="p-info">
+      <div class="p-name" id="barName">Not playing</div>
+      <div class="p-sub" id="barSub">Choose a station above</div>
+    </div>
+    <input type="range" id="barVolume" min="0" max="1" step="0.05" value="0.9" aria-label="Volume">
+  </div>
+</div>
+
+<script>
+var STATIONS = [
+  { name: "LBS Radio (ELBC)", freq: "99.9 FM", city: "Paynesville", county: "Montserrado", category: "News and Talk", url: "https://stream.zeno.fm/xxmnohwx4zyuv" },
+  { name: "Hott FM", freq: "107.9 FM", city: "Monrovia", county: "Montserrado", category: "Music and Entertainment", url: "https://stream-204.surfernetwork.com/n6ua7veqgcdvv" },
+  { name: "TOP FM Liberia", freq: "105.3 FM", city: "Monrovia", county: "Montserrado", category: "General", url: "https://ny1.radio.serverroom.net/4485/stream" },
+  { name: "Hits Radio Monrovia", freq: "Online", city: "Monrovia", county: "Montserrado", category: "Music", url: "https://s4.radio.co/sada156669/listen" },
+  { name: "Global Dream FM Radio", freq: "92.7 FM", city: "Marshall", county: "Margibi", category: "General", url: "https://stream.zeno.fm/0famqyaljaotv" },
+  { name: "DVC Radio", freq: "Online", city: "Paynesville", county: "Montserrado", category: "Christian", url: "https://stream.zeno.fm/438rwgqfwf9uv" },
+  { name: "Integrity Online Radio", freq: "Online", city: "Monrovia", county: "Montserrado", category: "General", url: "https://stream.zeno.fm/khv14pnnberuv" },
+  { name: "Christian Bible Church and Center", freq: "Online", city: "Monrovia", county: "Montserrado", category: "Christian", url: "https://stream.zeno.fm/kbn6b83m268uv" },
+  { name: "Hero Radio Liberia", freq: "Online", city: "Monrovia", county: "Montserrado", category: "Christian", url: "https://a2.asurahosting.com:6790/liberia.mp3" },
+  { name: "Gospel Body Radio", freq: "Online", city: "Monrovia", county: "Montserrado", category: "Christian", url: "https://stream.radiojar.com/4hux2hzh74zuv" },
+  { name: "The Bottom Line Liberia", freq: "Online", city: "Diaspora", county: "", category: "Talk", url: "https://a10.asurahosting.com:8800/radio.mp3" },
+  { name: "Vision FM", freq: "102.1 FM", city: "Monrovia", county: "Montserrado", category: "Christian", url: "https://stream.zeno.fm/tzrs7huet7zuv" },
+  { name: "OCM FM", freq: "104.5 FM", city: "Monrovia", county: "Montserrado", category: "News and Talk", url: "https://stream.zeno.fm/lkiurpsnxynvv" },
+  { name: "BIG FM 103.9", freq: "103.9 FM", city: "Monrovia", county: "Montserrado", category: "Music and Entertainment", url: "https://a.tunzilla.com/http://cast5.servcast.net:4299/;" },
+  { name: "Smart FM", freq: "90.5 FM", city: "Monrovia", county: "Montserrado", category: "News and Talk", url: "https://stream.zeno.fm/dxivwvbubrjvv" },
+  { name: "Smile FM", freq: "98.6 FM", city: "Zwedru", county: "Grand Gedeh", category: "News and Talk", url: "https://stream.zeno.fm/zg6rzdsvta0uv" },
+  { name: "Radio Washie", freq: "Online", city: "Zwedru", county: "Grand Gedeh", category: "General", url: "https://stream.zeno.fm/syf8e2z2qa0uv" },
+  { name: "Well Radio Liberia", freq: "Online", city: "Online", county: "", category: "General", url: "https://stream.zeno.fm/mmx4dp7tzwzuv" },
+  { name: "Info Liberia Radio", freq: "Online", city: "Online", county: "", category: "General", url: "https://stream.zeno.fm/bu6oneaurj7tv" },
+  { name: "RHEMA Christian Radio", freq: "Online", city: "Online", county: "", category: "Christian", url: "https://stream.zeno.fm/898v50p2uchvv" },
+  { name: "ABLO-JAY Online Radio", freq: "Online", city: "Buchanan", county: "Grand Bassa", category: "General", url: "https://stream.zeno.fm/3ded3dkjp36tv" },
+  { name: "ECOWAS Radio", freq: "91.5 FM", city: "Monrovia", county: "Montserrado", category: "News and Talk", url: "https://stream.zeno.fm/to6dswwelk5uv" },
+  { name: "ELWA Radio", freq: "94.5 FM", city: "Monrovia", county: "Montserrado", category: "Christian", url: "https://streamer.galcom.org:8443/ELWARadio" }
+];
+
+var INTL_STATIONS = [
+  { name: "BBC World Service", freq: "Online", city: "London, United Kingdom", county: "", category: "News and Talk", url: "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service" },
+  { name: "DW Radio", freq: "Online", city: "Bonn, Germany", county: "", category: "News and Talk", url: "https://dw.audiostream.io/dw/1027/mp3/64/dw08" },
+  { name: "Joy FM", freq: "99.7 FM", city: "Accra, Ghana", county: "", category: "News and Talk", url: "https://mmg.streamguys1.com/JoyFM-mp3" },
+  { name: "Peace FM", freq: "104.3 FM", city: "Accra, Ghana", county: "", category: "News and Talk", url: "https://peacefm-atunwadigital.streamguys1.com/peacefm" },
+  { name: "Adom FM", freq: "106.3 FM", city: "Accra, Ghana", county: "", category: "General", url: "https://mmg.streamguys1.com/AdomFM-mp3" },
+  { name: "Citi FM", freq: "97.3 FM", city: "Accra, Ghana", county: "", category: "News and Talk", url: "https://citi973fm.radioca.st/index.html:80/;stream.mp3" },
+  { name: "Okay FM", freq: "101.7 FM", city: "Accra, Ghana", county: "", category: "General", url: "https://okayfm.atunwadigital.streamguys1.com/okayfm" },
+  { name: "Starr FM", freq: "103.5 FM", city: "Accra, Ghana", county: "", category: "Music and Entertainment", url: "https://starrfm-atunwadigital.streamguys1.com/starrfm" },
+  { name: "Nigeria Info", freq: "99.3 FM", city: "Lagos, Nigeria", county: "", category: "News and Talk", url: "https://nigeriainfofmlagos993-atunwadigital.streamguys1.com/nigeriainfofmlagos993" },
+  { name: "Cool FM", freq: "96.9 FM", city: "Lagos, Nigeria", county: "", category: "Music and Entertainment", url: "https://coolfmlagos969-atunwadigital.streamguys1.com/coolfmlagos969" },
+  { name: "Wazobia FM", freq: "95.1 FM", city: "Lagos, Nigeria", county: "", category: "General", url: "https://wazobiafmlagos951-atunwadigital.streamguys1.com/wazobiafmlagos951" },
+  { name: "Capital FM", freq: "98.4 FM", city: "Nairobi, Kenya", county: "", category: "Music and Entertainment", url: "https://capitalfm-atunwadigital.streamguys1.com/capitalfm" },
+  { name: "Radio Citizen", freq: "106.7 FM", city: "Nairobi, Kenya", county: "", category: "News and Talk", url: "https://radiocitizen-atunwadigital.streamguys1.com/radiocitizen" },
+  { name: "Talk Radio 702", freq: "92.7 FM", city: "Johannesburg, South Africa", county: "", category: "News and Talk", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/FM702_192AAC.aac" },
+  { name: "CapeTalk", freq: "567 AM", city: "Cape Town, South Africa", county: "", category: "News and Talk", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/CAPE_TALK.mp3" },
+  { name: "Metro FM", freq: "96.4 FM", city: "Johannesburg, South Africa", county: "", category: "Music and Entertainment", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/METROFMAAC.aac" },
+  { name: "SAfm", freq: "104-107 FM", city: "Johannesburg, South Africa", county: "", category: "News and Talk", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/SAFMAAC.aac" }
+];
+
+var TV_STATIONS = [
+  { name: "KMTV", meta: "Kreative Mindz Television | Monrovia, Montserrado", category: "News and Entertainment", type: "embed", url: "https://customer-vy9umq2l8xzafx3x.cloudflarestream.com/ed486e085d87f1b316061105290e5513/iframe", note: "Broadcasts 24/7 online." },
+  { name: "LNTV", meta: "Liberia National Television (LBS) | Paynesville, Montserrado", category: "National Television", type: "link", url: "https://www.facebook.com/lntvliberia", btn: "Watch live on Facebook", note: "The state broadcaster's television service. LNTV streams its shows live on Facebook, where it has more than 300,000 followers." },
+  { name: "LNTV on YouTube", meta: "Liberia National Television (LBS) | Paynesville, Montserrado", category: "National Television", type: "link", url: "https://www.youtube.com/channel/UCCVyoyzy838jSSDzTW4XTeA/live", btn: "Watch live on YouTube", note: "LNTV news and shows also stream live on the station's YouTube channel." },
+  { name: "Spoon TV", meta: "Spoon Communications Network | Monrovia, Montserrado", category: "News and Talk", type: "link", url: "https://www.youtube.com/channel/UCUYIS4QoJPcPZ4zaZOcCN6Q/live", btn: "Watch live on YouTube", note: "Home of Spoon Talk. Live editions stream on the Spoon Talk YouTube channel." },
+  { name: "Spoon TV on Facebook", meta: "Spoon Communications Network | Monrovia, Montserrado", category: "News and Talk", type: "link", url: "https://www.facebook.com/STLLIB", btn: "Watch live on Facebook", note: "Spoon's biggest live audience is on Facebook, where its shows stream first." },
+  { name: "OK TV", meta: "Okay Communications (OK FM 99.5) | Monrovia, Montserrado", category: "News and Talk", type: "link", url: "https://okfm.com.lr/wpstream/ok-tv/", btn: "Watch live on the OK FM website", note: "OK TV plays on OK FM's own website player." },
+  { name: "Tamma TV", meta: "Tamma Corporation | Congo Town, Monrovia, Montserrado", category: "News and Entertainment", type: "link", url: "https://www.facebook.com/TammaTV", btn: "Watch live on Facebook", note: "Liberian television on Satcon channels 2 and 6, streaming its shows live on Facebook." },
+  { name: "Intel Sports TV", meta: "Intel Sports TV | Monrovia, Montserrado", category: "Sports", type: "link", url: "https://intelsports.tv/ott/", btn: "Watch on Intel Sports TV", note: "Official broadcast partner for the National County Sports Meet. Watching on their site needs a free account." },
+  { name: "Ablee-Jay TV", meta: "Ablee-Jay Media | Buchanan, Grand Bassa", category: "General", type: "link", url: "https://www.facebook.com/ableejaytv", btn: "Watch live on Facebook", note: "Television from Buchanan, Grand Bassa County, streaming live on Facebook." }
+];
+
+var INTL_TV_STATIONS = [
+  { name: "BBC News", meta: "BBC News | London, United Kingdom", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UC16niRr50-MSBwiO3YDb3RA", note: "" },
+  { name: "Al Jazeera English", meta: "Al Jazeera | Doha, Qatar", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UCNye-wNBqNL5ZzHSJj3l8Bg", note: "" },
+  { name: "Sky News", meta: "Sky News | London, United Kingdom", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UCoMdktPbSTixAyNGwb-UYkQ", note: "" },
+  { name: "France 24 English", meta: "France 24 | Paris, France", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UCQfwfsi5VrQ8yKZ-UWmAEFg", note: "" },
+  { name: "DW News", meta: "Deutsche Welle | Berlin, Germany", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UCknLrEdhRCp1aegoMqRaCZg", note: "" },
+  { name: "Africanews", meta: "Africanews | Pan-African", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UC1_E8NeF5QHY2dtdLRBCCLA", note: "" },
+  { name: "Arise News", meta: "Arise News | Nigeria and United Kingdom", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UCyEJX-kSj0kOOCS7Qlq2G7g", note: "" },
+  { name: "Channels TV", meta: "Channels Television | Lagos, Nigeria", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UCEXGDNclvmg6RW0vipJYsTQ", note: "" },
+  { name: "TVC News", meta: "TVC News | Lagos, Nigeria", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UCgp4A6I8LCWrhUzn-5SbKvA", note: "" },
+  { name: "Joy News", meta: "Joy News | Accra, Ghana", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UChd1DEecCRlxaa0-hvPACCw", note: "" },
+  { name: "NTV Kenya", meta: "NTV | Nairobi, Kenya", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UCqBJ47FjJcl61fmSbcadAVg", note: "" },
+  { name: "TRT World", meta: "TRT World | Istanbul, Türkiye", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UC7fWeaHhqgM4Ry-RMpM2YYw", note: "" },
+  { name: "CGTN", meta: "CGTN | Beijing, China", category: "News", type: "embed", url: "https://www.youtube.com/embed/live_stream?channel=UCgrNz-aDmcr2uuto8_DL2jg", note: "" },
+  { name: "CNN", meta: "CNN | Atlanta, United States", category: "News", type: "link", url: "https://www.youtube.com/channel/UCupvZG-5ko_eiXAupbDfxWw/live", btn: "Watch live on YouTube", note: "" },
+  { name: "SABC News", meta: "SABC News | Johannesburg, South Africa", category: "News", type: "link", url: "https://www.youtube.com/channel/UC8yH-uI81UUtEMDsowQyx1g/live", btn: "Watch live on YouTube", note: "" },
+  { name: "eNCA", meta: "eNCA | Johannesburg, South Africa", category: "News", type: "link", url: "https://www.youtube.com/channel/UCI3RT5PGmdi1KVp9FG_CneA/live", btn: "Watch live on YouTube", note: "" },
+  { name: "TV3 Ghana", meta: "TV3 | Accra, Ghana", category: "News", type: "link", url: "https://www.youtube.com/channel/UC9VSDs4ZXo3sjOoPkmW2iRQ/live", btn: "Watch live on YouTube", note: "" },
+  { name: "NBS Uganda", meta: "NBS Television | Kampala, Uganda", category: "News", type: "link", url: "https://www.youtube.com/channel/UCMSOrdwslAbPmN4w-Z74iyA/live", btn: "Watch live on YouTube", note: "" }
+];
+
+var tvFrame = document.getElementById("tvFrame");
+var tvPlaceholder = document.getElementById("tvPlaceholder");
+var tvNow = document.getElementById("tvNow");
+var tvNowName = document.getElementById("tvNowName");
+var tvGrid = document.getElementById("tvGrid");
+var tvCurrent = -1;
+var intlTvGrid = document.getElementById("intlTvGrid");
+var intlTvCurrent = -1;
+
+var TV_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3l4 3.5L16 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="7" width="18" height="13" rx="2.5" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.8"/><path d="M10.2 10.8l4.6 2.7-4.6 2.7z" fill="#fff"/></svg>';
+var RADIO_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10l11-6" stroke="#0a204e" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="10" width="18" height="10" rx="2.5" fill="rgba(10,32,78,.14)" stroke="#0a204e" stroke-width="1.8"/><circle cx="8.2" cy="15" r="2.1" fill="#0a204e"/><path d="M13.5 13h5M13.5 16.5h5" stroke="#0a204e" stroke-width="1.7" stroke-linecap="round"/></svg>';
+
+function renderTv() {
+  tvGrid.innerHTML = "";
+  TV_STATIONS.forEach(function (s, i) {
+    var card = document.createElement("div");
+    card.className = "station" + (i === tvCurrent ? " watching" : "");
+    card.id = "tv-station-" + i;
+    var action = s.type === "embed"
+      ? '<button class="play-btn" type="button"></button>'
+      : '<a class="play-btn" target="_blank" rel="noopener"></a>';
+    card.innerHTML =
+      '<div class="s-head"><span class="s-icon">' + TV_ICON + '</span><div class="s-name"></div></div>' +
+      '<div class="s-play">' + action + '<span class="live-dot"></span></div>';
+    card.querySelector(".s-name").textContent = s.name;
+    if (s.type === "embed") {
+      var btn = card.querySelector(".play-btn");
+      btn.textContent = i === tvCurrent ? "Watching" : "Watch";
+      btn.addEventListener("click", function () { loadTv(i); });
+    } else {
+      var link = card.querySelector(".play-btn");
+      link.textContent = s.btn;
+      link.href = s.url;
+    }
+    tvGrid.appendChild(card);
+  });
+}
+
+function renderIntlTv() {
+  intlTvGrid.innerHTML = "";
+  INTL_TV_STATIONS.forEach(function (s, i) {
+    var card = document.createElement("div");
+    card.className = "station" + (i === intlTvCurrent ? " watching" : "");
+    card.id = "intl-tv-station-" + i;
+    var action = s.type === "embed"
+      ? '<button class="play-btn" type="button"></button>'
+      : '<a class="play-btn" target="_blank" rel="noopener"></a>';
+    card.innerHTML =
+      '<div class="s-head"><span class="s-icon">' + TV_ICON + '</span><div class="s-name"></div></div>' +
+      '<div class="s-play">' + action + '<span class="live-dot"></span></div>';
+    card.querySelector(".s-name").textContent = s.name;
+    if (s.type === "embed") {
+      var btn = card.querySelector(".play-btn");
+      btn.textContent = i === intlTvCurrent ? "Watching" : "Watch";
+      btn.addEventListener("click", function () { loadIntlTv(i); });
+    } else {
+      var link = card.querySelector(".play-btn");
+      link.textContent = s.btn;
+      link.href = s.url;
+    }
+    intlTvGrid.appendChild(card);
+  });
+}
+
+function loadIntlTv(i) {
+  var s = INTL_TV_STATIONS[i];
+  if (!audio.paused) { audio.pause(); }
+  tvCurrent = -1;
+  intlTvCurrent = i;
+  tvFrame.src = s.url;
+  tvFrame.hidden = false;
+  tvPlaceholder.style.display = "none";
+  tvNow.hidden = false;
+  tvNowName.textContent = "Now watching: " + s.name;
+  refreshUI();
+  renderTv();
+  renderIntlTv();
+  document.getElementById("tvPlayer").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function loadTv(i) {
+  var s = TV_STATIONS[i];
+  if (!audio.paused) { audio.pause(); }
+  intlTvCurrent = -1;
+  tvCurrent = i;
+  tvFrame.src = s.url;
+  tvFrame.hidden = false;
+  tvPlaceholder.style.display = "none";
+  tvNow.hidden = false;
+  tvNowName.textContent = "Now watching: " + s.name;
+  refreshUI();
+  renderTv();
+  renderIntlTv();
+  document.getElementById("tvPlayer").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function stopTv() {
+  if (tvCurrent < 0 && intlTvCurrent < 0) return;
+  tvCurrent = -1;
+  intlTvCurrent = -1;
+  tvFrame.removeAttribute("src");
+  tvFrame.hidden = true;
+  tvPlaceholder.style.display = "";
+  tvNow.hidden = true;
+  tvNowName.textContent = "";
+  renderTv();
+  renderIntlTv();
+}
+
+document.getElementById("tvStop").addEventListener("click", stopTv);
+
+var audio = new Audio();
+audio.preload = "none";
+var current = -1;
+var grid = document.getElementById("stationGrid");
+var bar = document.getElementById("playerBar");
+var barName = document.getElementById("barName");
+var barSub = document.getElementById("barSub");
+var barToggle = document.getElementById("barToggle");
+var countEl = document.getElementById("stationCount");
+var intlGrid = document.getElementById("intlStationGrid");
+var intlCountEl = document.getElementById("intlStationCount");
+var currentList = STATIONS;
+var currentPrefix = "station-";
+
+function stationPlace(s) {
+  var parts = [];
+  if (s.city) parts.push(s.city);
+  if (s.county) parts.push(s.county + " County");
+  return parts.join(", ");
+}
+
+function render(filter) {
+  grid.innerHTML = "";
+  var shown = 0;
+  STATIONS.forEach(function (s, i) {
+    var hay = (s.name + " " + s.freq + " " + s.city + " " + s.county + " " + s.category).toLowerCase();
+    if (filter && hay.indexOf(filter.toLowerCase()) === -1) return;
+    shown++;
+    var card = document.createElement("div");
+    card.className = "station" + (STATIONS === currentList && i === current && !audio.paused ? " playing" : "");
+    card.id = "station-" + i;
+    card.innerHTML =
+      '<div class="s-head"><span class="s-icon radio">' + RADIO_ICON + '</span><div class="s-name"></div></div>' +
+      '<div class="s-play"><button class="play-btn" type="button"></button><span class="live-dot"></span></div>' +
+      '<div class="s-status"></div>';
+    card.querySelector(".s-name").textContent = s.name;
+    var btn = card.querySelector(".play-btn");
+    btn.textContent = (STATIONS === currentList && i === current && !audio.paused) ? "Pause" : "Play";
+    btn.addEventListener("click", function () { toggleStation(i, STATIONS, "station-"); });
+    grid.appendChild(card);
+  });
+  countEl.textContent = shown + (shown === 1 ? " station" : " stations") + " live now";
+}
+
+function renderIntl() {
+  intlGrid.innerHTML = "";
+  INTL_STATIONS.forEach(function (s, i) {
+    var card = document.createElement("div");
+    card.className = "station" + (INTL_STATIONS === currentList && i === current && !audio.paused ? " playing" : "");
+    card.id = "istation-" + i;
+    card.innerHTML =
+      '<div class="s-head"><span class="s-icon radio">' + RADIO_ICON + '</span><div class="s-name"></div></div>' +
+      '<div class="s-play"><button class="play-btn" type="button"></button><span class="live-dot"></span></div>' +
+      '<div class="s-status"></div>';
+    card.querySelector(".s-name").textContent = s.name;
+    var btn = card.querySelector(".play-btn");
+    btn.textContent = (INTL_STATIONS === currentList && i === current && !audio.paused) ? "Pause" : "Play";
+    btn.addEventListener("click", function () { toggleStation(i, INTL_STATIONS, "istation-"); });
+    intlGrid.appendChild(card);
+  });
+  intlCountEl.textContent = INTL_STATIONS.length + " stations live now";
+}
+
+function setStatus(prefix, i, msg, isErr) {
+  var card = document.getElementById(prefix + i);
+  if (!card) return;
+  var el = card.querySelector(".s-status");
+  el.textContent = msg || "";
+  el.className = "s-status" + (isErr ? " err" : "");
+}
+
+function refreshList(arr, prefix) {
+  arr.forEach(function (s, i) {
+    var card = document.getElementById(prefix + i);
+    if (!card) return;
+    var playing = (arr === currentList && i === current && !audio.paused);
+    card.className = "station" + (playing ? " playing" : "");
+    card.querySelector(".play-btn").textContent = playing ? "Pause" : "Play";
+  });
+}
+
+function refreshUI() {
+  refreshList(STATIONS, "station-");
+  refreshList(INTL_STATIONS, "istation-");
+  if (current >= 0) {
+    var s = currentList[current];
+    barName.textContent = s.name;
+    barSub.textContent = audio.paused ? "Paused" : ("Live | " + s.freq + (stationPlace(s) ? " | " + stationPlace(s) : ""));
+    barToggle.innerHTML = audio.paused ? "&#9654;" : "&#10074;&#10074;";
+  }
+}
+
+function toggleStation(i, list, prefix) {
+  stopTv();
+  var s = list[i];
+  if (i === current && list === currentList) {
+    if (audio.paused) { audio.play(); } else { audio.pause(); }
+    refreshUI();
+    return;
+  }
+  current = i;
+  currentList = list;
+  currentPrefix = prefix;
+  setStatus(prefix, i, "Connecting...");
+  audio.src = s.url;
+  audio.play();
+  bar.hidden = false;
+  if ("mediaSession" in navigator) {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: s.name,
+        artist: "Lone Star Post Radio",
+        album: s.freq + " " + stationPlace(s)
+      });
+    } catch (e) {}
+  }
+  refreshUI();
+}
+
+audio.addEventListener("playing", function () {
+  if (current >= 0) setStatus(currentPrefix, current, "Live now");
+  refreshUI();
+});
+audio.addEventListener("pause", function () { refreshUI(); });
+audio.addEventListener("error", function () {
+  if (current >= 0) setStatus(currentPrefix, current, "This station is not responding right now. Please try again later.", true);
+  barSub.textContent = "Stream not responding";
+});
+
+barToggle.addEventListener("click", function () {
+  if (current < 0) return;
+  if (audio.paused) { audio.play(); } else { audio.pause(); }
+  refreshUI();
+});
+document.getElementById("barVolume").addEventListener("input", function (e) {
+  audio.volume = parseFloat(e.target.value);
+});
+audio.volume = 0.9;
+
+document.getElementById("stationSearch").addEventListener("input", function (e) {
+  render(e.target.value);
+  refreshUI();
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderTv();
+renderIntlTv();
+render("");
+renderIntl();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/radio-sw.js").catch(function () {});
+  });
+}
+</script>
+
+<script>
+/* ================= LONE STAR TV =================
+   LIVE TAKEOVER: to put a live broadcast on this channel, paste the live
+   embed URL between the quotes below. Use a YouTube Live embed URL
+   (https://www.youtube.com/embed/live_stream?channel=...) or a direct
+   HLS stream URL ending in .m3u8. Leave it empty to run the 24/7 loop. */
+var LIVE_STREAM_EMBED = "";
+
+var LSTV_PLAYLIST = [
+  { title: "Welcome to Isaac Explains: Who We Are", file: "tv/tv-10.mp4", dur: 99.2 },
+  { title: "Lone Star News: Weah Calls for Unity, County Meet Opens Friday", file: "tv/tv-11.mp4", dur: 324.1 },
+  { title: "Daily Immigration Update: US Court Vacates the Duration of Status Rule", file: "tv/tv-02.mp4", dur: 71.5 },
+  { title: "Before You Apply, Episode 32: Visitor Visa to Student Visa Switching Rules", file: "tv/tv-04.mp4", dur: 72.0 },
+  { title: "Story Reports Special: The Birthright Citizenship Ruling Explained", file: "tv/tv-05.mp4", dur: 343.2 },
+  { title: "The Process, Episode 9: H-1B and Work Routes", file: "tv/tv-06.mp4", dur: 144.5 },
+  { title: "Visa-Free West Africa, Episode 22: Kenya, Mauritius and Botswana", file: "tv/tv-08.mp4", dur: 52.1 },
+  { title: "Daily Immigration Update: Australia Working Holiday Visa Rules Are Changing", file: "tv/tv-09.mp4", dur: 66.3 }
+];
+var LSTV_TOTAL = 0;
+LSTV_PLAYLIST.forEach(function (v) { LSTV_TOTAL += v.dur; });
+
+/* ================= CHANNEL CYCLE =================
+   The channel runs on a repeating cycle: the featured broadcast
+   (LSTV_FEATURED, the full Isaac Explains live stream) opens every
+   cycle and plays first, then the loop plays for LSTV_LOOP_BLOCK
+   seconds, then one full movie takes over for up to
+   LSTV_MOVIE_BLOCK seconds (Movie Time), then Comedy Time plays Akpan
+   and Oduma episodes back to back for LSTV_COMEDY_BLOCK seconds, then
+   the next cycle begins. Movies and the comedy starting episode rotate in
+   order, cycle by cycle. Everyone lands at the same point of the
+   schedule. A live broadcast (LIVE_STREAM_EMBED) takes over everything. */
+var LSTV_MOVIES = [
+  { title: "The Woman in White", yt: "xcu63Oipn_w", by: "Base 2 Studios", country: "Liberia" },
+  { title: "Invest in My Heart", yt: "FUzxc0_3pg8", by: "RuthKadiri247", country: "Nigeria" },
+  { title: "Awaiting Grace", yt: "j31-LEWAgXs", by: "KKL TV", country: "Liberia" },
+  { title: "Bed of Thorns", yt: "7ps9PQNfApg", by: "SIR NELSON PRODUCTIONS", country: "Ghana" },
+  { title: "Weight of Gold", yt: "YxkVrLaovns", by: "Base 2 Studios", country: "Liberia" },
+  { title: "A Christmas Fairytale", yt: "D-eZz0IKrFk", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "Wrong Victim", yt: "75aXd_CjFz4", by: "KKL TV", country: "Liberia" },
+  { title: "Mr Mango Tango", yt: "gbNKLQVa5I8", by: "Base 2 Studios", country: "Liberia" },
+  { title: "The House Manager", yt: "srH_cKp_9CQ", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "More Than a Maid", yt: "NTgGR33HfIA", by: "KKL TV", country: "Liberia" },
+  { title: "Achoo Virus", yt: "kQCTtgyXJqg", by: "MRN-STUDIOS", country: "Ghana" },
+  { title: "Breaking of the Bush", yt: "IaH1AlK278g", by: "Frank Artus Tv", country: "Liberia" },
+  { title: "From Ashes to Flame", yt: "FhoqS0zfnrI", by: "Base 2 Studios", country: "Liberia" },
+  { title: "My Mother's Christmas Guest", yt: "VUzt40TJCKM", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "Street Husband", yt: "_g694Z2FXhs", by: "RuthKadiri247", country: "Nigeria" },
+  { title: "AGOO", yt: "La0Nkr1NFxk", by: "VORECINE", country: "Ghana" },
+  { title: "Like Mother Like Scar", yt: "oBkxgn-YoX4", by: "BOLAJI OGUNMOLA TV", country: "Nigeria" },
+  { title: "Sparks and Butterflies", yt: "szslxx18_0s", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "Hearts at Stake", yt: "kNo6ZAhoyC0", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "A Secret for the Season", yt: "lL4jB2KM514", by: "Omoni Oboli TV", country: "Nigeria" },
+  { title: "Her Majesty", yt: "A7K5OyFZrdE", by: "RuthKadiri247", country: "Nigeria" },
+  { title: "Expensive Rule", yt: "0s-_vfqU2fk", by: "RuthKadiri247", country: "Nigeria" },
+  { title: "Every Single Lifetime", yt: "Hb3ZXDjL1_w", by: "Omoni Oboli TV", country: "Nigeria" }
+];
+var LSTV_COMEDY = [
+  { title: "Rent Saga (Season 12)", yt: "AFEUdvDgWys", dur: 1120 },
+  { title: "Aza Man", yt: "dZzE_35jVLY", dur: 1027 },
+  { title: "Grand Theft Auto (Season 12)", yt: "0yGubaNVlP4", dur: 968 },
+  { title: "Odogwu Pararan", yt: "OEjW4hWUATc", dur: 950 },
+  { title: "Born Again", yt: "j0fsBlEW3Ts", dur: 819 },
+  { title: "The Proposal", yt: "6zknxZoaxaw", dur: 816 },
+  { title: "Boxing Match", yt: "vD9S28SlMV8", dur: 727 },
+  { title: "Jagun Jagun", yt: "Zsk9LlwEM9U", dur: 619 },
+  { title: "Fake Solution", yt: "dSAAzreqnCk", dur: 757 },
+  { title: "Jesus Walk on the Water", yt: "c1zZ86tzlqM", dur: 496 },
+  { title: "Foolish Securities", yt: "eDID_V8LE7w", dur: 445 },
+  { title: "Red Bank", yt: "HeExTwd4sg0", dur: 429 },
+  { title: "Singapore (Season 12)", yt: "T5nRytRGOrw", dur: 1394 },
+  { title: "Alte (Season 12)", yt: "PXvRvC9ZrWA", dur: 1355 }
+];
+var LSTV_FEATURED = { title: "Isaac Explains Live, December 11, 2026: Full Stream", yt: "mQmcgTSR83I", dur: 3118 };
+var LSTV_FEATURED_BLOCK = LSTV_FEATURED.dur;
+var LSTV_LOOP_BLOCK = 3600;
+var LSTV_MOVIE_BLOCK = 9000;
+var LSTV_COMEDY_BLOCK = 3600;
+var LSTV_CYCLE = LSTV_FEATURED_BLOCK + LSTV_LOOP_BLOCK + LSTV_MOVIE_BLOCK + LSTV_COMEDY_BLOCK;
+var lstvFeaturedFrame = document.getElementById("lstvFeaturedFrame");
+var lstvFeaturedCycle = -1;
+var lstvFeaturedEndedCycle = -1;
+var lstvFeaturedPlayer = null;
+var lstvMovieFrame = document.getElementById("lstvMovieFrame");
+var lstvComedyFrame = document.getElementById("lstvComedyFrame");
+var lstvMovieCycle = -1;
+var lstvMovieEndedCycle = -1;
+var lstvComedyKey = "";
+var lstvMoviePlayer = null;
+var lstvComedyPlayer = null;
+var lstvYtApiLoading = false;
+
+function lstvSchedule() {
+  var t = Math.floor(Date.now() / 1000);
+  var cyc = Math.floor(t / LSTV_CYCLE);
+  var pos = t - cyc * LSTV_CYCLE;
+  if (pos < LSTV_FEATURED_BLOCK) return { mode: "featured", cycle: cyc, offset: pos };
+  if (pos < LSTV_FEATURED_BLOCK + LSTV_LOOP_BLOCK) return { mode: "loop", cycle: cyc };
+  if (pos < LSTV_FEATURED_BLOCK + LSTV_LOOP_BLOCK + LSTV_MOVIE_BLOCK) return { mode: "movie", cycle: cyc, index: cyc % LSTV_MOVIES.length, offset: pos - LSTV_FEATURED_BLOCK - LSTV_LOOP_BLOCK };
+  return { mode: "comedy", cycle: cyc, offset: pos - LSTV_FEATURED_BLOCK - LSTV_LOOP_BLOCK - LSTV_MOVIE_BLOCK };
+}
+
+function lstvComedyPosition(cycle, offset) {
+  var n = LSTV_COMEDY.length;
+  var start = cycle % n;
+  var acc = 0;
+  for (var k = 0; k < n; k++) {
+    var idx = (start + k) % n;
+    if (offset < acc + LSTV_COMEDY[idx].dur) return { index: idx, offset: offset - acc };
+    acc += LSTV_COMEDY[idx].dur;
+  }
+  return { index: start, offset: 0 };
+}
+
+function lstvLoadYtApi() {
+  if (window.YT && YT.Player) { lstvAttachPlayers(); return; }
+  if (lstvYtApiLoading) return;
+  lstvYtApiLoading = true;
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+}
+window.onYouTubeIframeAPIReady = function () { lstvAttachPlayers(); };
+
+function lstvAttachPlayers() {
+  if (!lstvFeaturedPlayer && lstvFeaturedCycle >= 0) {
+    try {
+      lstvFeaturedPlayer = new YT.Player("lstvFeaturedFrame", {
+        events: { onStateChange: function (e) {
+          if (e.data === 0) { /* featured stream ended before its window closed */
+            lstvFeaturedEndedCycle = lstvFeaturedCycle;
+            lstvHideFeatured();
+            lstvSync(true);
+          }
+        } }
+      });
+    } catch (e) {}
+  }
+  if (!lstvMoviePlayer && lstvMovieCycle >= 0) {
+    try {
+      lstvMoviePlayer = new YT.Player("lstvMovieFrame", {
+        events: { onStateChange: function (e) {
+          if (e.data === 0) { /* movie ended before its window closed */
+            lstvMovieEndedCycle = lstvMovieCycle;
+            lstvHideMovie();
+            lstvSync(true);
+          }
+        } }
+      });
+    } catch (e) {}
+  }
+  if (!lstvComedyPlayer && lstvComedyKey !== "") {
+    try {
+      lstvComedyPlayer = new YT.Player("lstvComedyFrame", {
+        events: { onStateChange: function (e) {
+          if (e.data === 0) { /* episode ended: schedule moves to the next one */
+            lstvComedyKey = "";
+            lstvSync(true);
+          }
+        } }
+      });
+    } catch (e) {}
+  }
+}
+
+function lstvShowFeatured(sch) {
+  if (lstvFeaturedCycle === sch.cycle && !lstvFeaturedFrame.hidden) return;
+  lstvFeaturedCycle = sch.cycle;
+  try { lstvVideo.pause(); } catch (e) {}
+  lstvVideo.hidden = true;
+  lstvSoundBtn.hidden = true;
+  lstvBadge.textContent = "FEATURED";
+  lstvFeaturedFrame.src = "https://www.youtube.com/embed/" + LSTV_FEATURED.yt + "?start=" + Math.floor(sch.offset) + "&autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1";
+  lstvFeaturedFrame.hidden = false;
+  lstvLoadYtApi();
+}
+
+function lstvHideFeatured() {
+  if (lstvFeaturedCycle < 0 && lstvFeaturedFrame.hidden) return;
+  lstvFeaturedCycle = -1;
+  lstvFeaturedPlayer = null;
+  lstvFeaturedFrame.hidden = true;
+  lstvFeaturedFrame.src = "about:blank";
+  if (!lstvLive) {
+    lstvVideo.hidden = false;
+    lstvSoundBtn.hidden = false;
+    lstvBadge.textContent = "24/7";
+  }
+}
+
+function lstvShowMovie(sch) {
+  if (lstvMovieCycle === sch.cycle && !lstvMovieFrame.hidden) return;
+  var m = LSTV_MOVIES[sch.index];
+  lstvMovieCycle = sch.cycle;
+  try { lstvVideo.pause(); } catch (e) {}
+  lstvVideo.hidden = true;
+  lstvSoundBtn.hidden = true;
+  lstvBadge.textContent = "MOVIE TIME";
+  lstvMovieFrame.src = "https://www.youtube.com/embed/" + m.yt + "?start=" + sch.offset + "&autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1";
+  lstvMovieFrame.hidden = false;
+  lstvLoadYtApi();
+}
+
+function lstvHideMovie() {
+  if (lstvMovieCycle < 0 && lstvMovieFrame.hidden) return;
+  lstvMovieCycle = -1;
+  lstvMoviePlayer = null;
+  lstvMovieFrame.hidden = true;
+  lstvMovieFrame.src = "about:blank";
+  if (!lstvLive) {
+    lstvVideo.hidden = false;
+    lstvSoundBtn.hidden = false;
+    lstvBadge.textContent = "24/7";
+  }
+}
+
+function lstvShowComedy(sch) {
+  var cp = lstvComedyPosition(sch.cycle, sch.offset);
+  var key = sch.cycle + ":" + cp.index;
+  if (lstvComedyKey === key && !lstvComedyFrame.hidden) return;
+  var ep = LSTV_COMEDY[cp.index];
+  lstvComedyKey = key;
+  try { lstvVideo.pause(); } catch (e) {}
+  lstvVideo.hidden = true;
+  lstvSoundBtn.hidden = true;
+  lstvBadge.textContent = "COMEDY TIME";
+  lstvComedyFrame.src = "https://www.youtube.com/embed/" + ep.yt + "?start=" + Math.floor(cp.offset) + "&autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1";
+  lstvComedyFrame.hidden = false;
+  lstvLoadYtApi();
+}
+
+function lstvHideComedy() {
+  if (lstvComedyKey === "" && lstvComedyFrame.hidden) return;
+  lstvComedyKey = "";
+  lstvComedyPlayer = null;
+  lstvComedyFrame.hidden = true;
+  lstvComedyFrame.src = "about:blank";
+  if (!lstvLive) {
+    lstvVideo.hidden = false;
+    lstvSoundBtn.hidden = false;
+    lstvBadge.textContent = "24/7";
+  }
+}
+
+var lstvVideo = document.getElementById("lstvVideo");
+var lstvLiveFrame = document.getElementById("lstvLiveFrame");
+var lstvBadge = document.getElementById("lstvBadge");
+var lstvSoundBtn = document.getElementById("lstvSound");
+var lstvNowEl = document.getElementById("lstvNow");
+var lstvNextEl = document.getElementById("lstvNext");
+var lstvAfterEl = document.getElementById("lstvAfter");
+var lstvIndex = -1;
+var lstvLive = LIVE_STREAM_EMBED.replace(/\s+/g, "") !== "";
+
+function lstvPosition() {
+  var pos = Math.floor(Date.now() / 1000) % LSTV_TOTAL;
+  var acc = 0;
+  for (var i = 0; i < LSTV_PLAYLIST.length; i++) {
+    if (pos < acc + LSTV_PLAYLIST[i].dur) return { index: i, offset: pos - acc };
+    acc += LSTV_PLAYLIST[i].dur;
+  }
+  return { index: 0, offset: 0 };
+}
+
+function lstvUpdateGuide() {
+  var p = lstvPosition();
+  var n = LSTV_PLAYLIST.length;
+  var sch = lstvSchedule();
+  if (lstvLive) {
+    lstvNowEl.textContent = "Live broadcast, on air now";
+    lstvNextEl.textContent = LSTV_PLAYLIST[p.index].title;
+    lstvAfterEl.textContent = LSTV_PLAYLIST[(p.index + 1) % n].title;
+    return;
+  }
+  if (sch.mode === "featured" && lstvFeaturedEndedCycle !== sch.cycle && lstvFeaturedCycle >= 0) {
+    lstvNowEl.textContent = "Featured broadcast: " + LSTV_FEATURED.title;
+    lstvNextEl.textContent = "Then the Lone Star TV loop: " + LSTV_PLAYLIST[p.index].title;
+    lstvAfterEl.textContent = "Movie Time and Comedy Time follow the loop";
+    return;
+  }
+  if (sch.mode === "movie" && lstvMovieEndedCycle !== sch.cycle && lstvMovieCycle >= 0) {
+    var cm = LSTV_MOVIES[sch.index];
+    lstvNowEl.textContent = "Movie Time: " + cm.title + " (" + cm.country + "), from " + cm.by;
+    lstvNextEl.textContent = "Comedy Time: Akpan and Oduma, from wapTV";
+    lstvAfterEl.textContent = "Then the Lone Star TV loop returns";
+    return;
+  }
+  if (sch.mode === "comedy" && lstvComedyKey !== "") {
+    var cp = lstvComedyPosition(sch.cycle, sch.offset);
+    lstvNowEl.textContent = "Comedy Time: Akpan and Oduma, '" + LSTV_COMEDY[cp.index].title + "' (wapTV)";
+    lstvNextEl.textContent = "More Akpan and Oduma: '" + LSTV_COMEDY[(cp.index + 1) % LSTV_COMEDY.length].title + "'";
+    lstvAfterEl.textContent = "Then the Lone Star TV loop returns";
+    return;
+  }
+  var upIdx = (sch.mode === "movie" ? (sch.cycle + 1) : sch.cycle) % LSTV_MOVIES.length;
+  lstvNowEl.textContent = LSTV_PLAYLIST[p.index].title;
+  lstvNextEl.textContent = LSTV_PLAYLIST[(p.index + 1) % n].title;
+  lstvAfterEl.textContent = "Movie Time: " + LSTV_MOVIES[upIdx].title + ", then Comedy Time with Akpan and Oduma";
+}
+
+function lstvLoad(index, offset) {
+  var item = LSTV_PLAYLIST[index];
+  lstvIndex = index;
+  var seekWhenReady = function () {
+    lstvVideo.removeEventListener("loadedmetadata", seekWhenReady);
+    if (offset > 0 && offset < item.dur - 1) {
+      try { lstvVideo.currentTime = offset; } catch (e) {}
+    }
+    var pr = lstvVideo.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  };
+  lstvVideo.addEventListener("loadedmetadata", seekWhenReady);
+  lstvVideo.src = item.file;
+  lstvVideo.load();
+}
+
+function lstvSync(force) {
+  if (lstvLive) { lstvUpdateGuide(); return; }
+  var sch = lstvSchedule();
+  if (sch.mode === "featured" && lstvFeaturedEndedCycle !== sch.cycle) {
+    if (lstvMovieCycle >= 0) lstvHideMovie();
+    if (lstvComedyKey !== "") lstvHideComedy();
+    lstvShowFeatured(sch);
+    lstvUpdateGuide();
+    return;
+  }
+  if (sch.mode === "movie" && lstvMovieEndedCycle !== sch.cycle) {
+    if (lstvFeaturedCycle >= 0) lstvHideFeatured();
+    if (lstvComedyKey !== "") lstvHideComedy();
+    lstvShowMovie(sch);
+    lstvUpdateGuide();
+    return;
+  }
+  if (sch.mode === "comedy") {
+    if (lstvFeaturedCycle >= 0) lstvHideFeatured();
+    if (lstvMovieCycle >= 0) lstvHideMovie();
+    lstvShowComedy(sch);
+    lstvUpdateGuide();
+    return;
+  }
+  if (lstvFeaturedCycle >= 0) lstvHideFeatured();
+  if (lstvMovieCycle >= 0) lstvHideMovie();
+  if (lstvComedyKey !== "") lstvHideComedy();
+  var p = lstvPosition();
+  if (force || p.index !== lstvIndex) {
+    lstvLoad(p.index, p.offset);
+  } else if (Math.abs(lstvVideo.currentTime - p.offset) > 8) {
+    try { lstvVideo.currentTime = p.offset; } catch (e) {}
+  }
+  lstvUpdateGuide();
+}
+
+function lstvStartLive() {
+  var url = LIVE_STREAM_EMBED.replace(/\s+/g, "");
+  lstvBadge.textContent = "LIVE NOW";
+  lstvSoundBtn.hidden = true;
+  lstvVideo.hidden = true;
+  if (/\.m3u8($|\?)/.test(url)) {
+    lstvLiveFrame.hidden = true;
+    lstvVideo.hidden = false;
+    lstvVideo.muted = false;
+    lstvVideo.removeAttribute("autoplay");
+    lstvVideo.src = url;
+    lstvVideo.setAttribute("controls", "controls");
+    var pr = lstvVideo.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  } else {
+    var sep = url.indexOf("?") === -1 ? "?" : "&";
+    lstvLiveFrame.src = url + sep + "autoplay=1";
+    lstvLiveFrame.hidden = false;
+  }
+  lstvUpdateGuide();
+}
+
+lstvVideo.addEventListener("ended", function () { lstvSync(true); });
+lstvVideo.addEventListener("error", function () {
+  if (lstvLive || lstvIndex < 0) return;
+  var next = (lstvIndex + 1) % LSTV_PLAYLIST.length;
+  lstvLoad(next, 0);
+  lstvUpdateGuide();
+});
+
+lstvSoundBtn.addEventListener("click", function () {
+  if (lstvVideo.muted) {
+    try {
+      if (typeof audio !== "undefined" && audio && !audio.paused) { audio.pause(); }
+      if (typeof stopTv === "function") { stopTv(); }
+      if (typeof refreshUI === "function") { refreshUI(); }
+    } catch (e) {}
+    lstvVideo.muted = false;
+    lstvVideo.volume = 0.9;
+    var pr = lstvVideo.play();
+    if (pr && pr.catch) pr.catch(function () {});
+    lstvSoundBtn.textContent = "Mute";
+  } else {
+    lstvVideo.muted = true;
+    lstvSoundBtn.textContent = "Tap for sound";
+  }
+});
+
+if (lstvLive) {
+  lstvStartLive();
+} else {
+  lstvSync(true);
+}
+setInterval(function () { lstvSync(false); }, 60000);
+</script>
+<script>
+/* ================= LONE STAR TV WATCH TRACKER =================
+   Lightweight, privacy-clean viewing stats for this channel. A random
+   session ID is kept in sessionStorage for this visit only; no IP address,
+   no name, no account is ever sent or stored. Events go to lstv-track.php:
+   session start, video change, play, pause, a heartbeat every 30 seconds
+   while playing, and session end. The tracker only observes the channel
+   players; it never changes what plays, in what order, or when. */
+(function () {
+  var ENDPOINT = "lstv-track.php";
+  var sid = null;
+  try {
+    sid = sessionStorage.getItem("lstv_sid");
+    if (!sid) {
+      sid = "s" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+      sessionStorage.setItem("lstv_sid", sid);
+    }
+  } catch (e) {
+    sid = "s" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+
+  function send(ev, vid, title, beacon) {
+    var payload = JSON.stringify({ sid: sid, ev: ev, vid: vid || "", title: title || "" });
+    if (beacon) {
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: "application/json" }))) return;
+      } catch (e) {}
+    }
+    try {
+      fetch(ENDPOINT, { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function ytState(player) {
+    try {
+      if (player && typeof player.getPlayerState === "function") return player.getPlayerState();
+    } catch (e) {}
+    return null;
+  }
+
+  function currentItem() {
+    try {
+      if (typeof lstvLive !== "undefined" && lstvLive) {
+        return { vid: "live", title: "Live broadcast", playing: true };
+      }
+      var sch = lstvSchedule();
+      if (sch.mode === "movie" && lstvMovieCycle >= 0 && !lstvMovieFrame.hidden) {
+        var m = LSTV_MOVIES[sch.index];
+        return { vid: m.yt, title: "Movie Time: " + m.title, playing: ytState(lstvMoviePlayer) === 1 };
+      }
+      if (sch.mode === "comedy" && lstvComedyKey !== "" && !lstvComedyFrame.hidden) {
+        var cp = lstvComedyPosition(sch.cycle, sch.offset);
+        var ep = LSTV_COMEDY[cp.index];
+        return { vid: ep.yt, title: "Comedy Time: " + ep.title, playing: ytState(lstvComedyPlayer) === 1 };
+      }
+      var p = lstvPosition();
+      var item = LSTV_PLAYLIST[p.index];
+      var v = document.getElementById("lstvVideo");
+      return { vid: item.file, title: item.title, playing: !!(v && !v.paused && !v.ended) };
+    } catch (e) { return null; }
+  }
+
+  var curKey = null;
+  var curTitle = "";
+  var isPlaying = false;
+
+  function poll() {
+    var it = currentItem();
+    if (!it) return;
+    if (it.vid !== curKey) {
+      if (isPlaying) { send("pause", curKey, curTitle, false); isPlaying = false; }
+      curKey = it.vid;
+      curTitle = it.title;
+      send("video", curKey, curTitle, false);
+    }
+    if (it.playing && !isPlaying) { send("play", curKey, curTitle, false); isPlaying = true; }
+    else if (!it.playing && isPlaying) { send("pause", curKey, curTitle, false); isPlaying = false; }
+  }
+
+  send("start", "", "", false);
+  poll();
+  setInterval(poll, 4000);
+  setInterval(function () { if (isPlaying) send("hb", curKey, curTitle, false); }, 30000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden" && isPlaying) { send("pause", curKey, curTitle, true); isPlaying = false; }
+  });
+  window.addEventListener("pagehide", function () { send("end", curKey, curTitle, true); });
+})();
+</script>
+<script>
+  (function () {
+    var t = document.querySelector('.nav-toggle');
+    if (!t) return;
+    var nav = t.closest('.catnav');
+    t.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      t.innerHTML = open ? '&#10005; Close' : '&#9776; Menu';
+    });
+  })();
+</script>
+
+</body>
+</html>

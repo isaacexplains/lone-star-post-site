@@ -1,0 +1,14 @@
+{
+  "name": "Lone Star Post Radio: Liberia Radio Live",
+  "short_name": "Liberia Radio",
+  "description": "Listen to Liberian radio stations live, free, on Lone Star Post.",
+  "start_url": "/radio.html",
+  "scope": "/radio.html",
+  "display": "standalone",
+  "background_color": "#0a204e",
+  "theme_color": "#0a204e",
+  "icons": [
+    { "src": "/assets/radio-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/radio-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
