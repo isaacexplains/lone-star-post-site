@@ -10,7 +10,7 @@
      point the nav links at the new per-category files. -->
 <title>Community | Lone Star Post</title>
 <meta name="description" content="The latest Community stories from Lone Star Post.">
-<link rel="stylesheet" href="styles.css?v=20261207ft1">
+<link rel="stylesheet" href="styles.css?v=20261226sw1">
 <link rel="icon" type="image/jpeg" href="assets/profile-official.jpg">
 </head>
 <body>
@@ -59,7 +59,7 @@
     <h1>Community</h1>
     <p>Counties, towns, schools, churches, markets, and the everyday life of Liberian communities.</p>
   </div>
-  <div class="card-grid">
+  <div class="swipe-wrap"><div class="card-grid swipe-row">
         <article class="card"><a href="2026-12-26-centennial-pavilion-monrovia-feature.html"><img src="assets/2026-12-26-centennial-pavilion-strip.jpg" alt="The Centennial Pavilion in downtown Monrovia, its white facade, blue trim and flagpoles under a clear sky" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Community</span><h3><a href="2026-12-26-centennial-pavilion-monrovia-feature.html">Centennial Pavilion: the Monrovia hall where Liberia swears in its presidents</a></h3><p>Built in 1947 for the republic's first hundred years and inaugurated by President William V.S. Tubman, the Centennial Pavilion on Ashmun Street remains Liberia's ceremonial front room, the place of inaugurations, Independence Day events and national memory.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-26-korle-bu-strike-ghana.html"><img src="assets/2026-12-26-korle-bu-strip.jpg" alt="Korle Bu Teaching Hospital in Accra, Ghana" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Community</span><h3><a href="2026-12-26-korle-bu-strike-ghana.html">Strike halts scans, lab tests and blood bank at Ghana's Korle Bu hospital, with a total lab shutdown due Monday</a></h3><p>Patients at Ghana's biggest teaching hospital in Accra cannot get X-rays, CT or MRI scans, laboratory tests or physiotherapy after allied health staff joined a strike on Christmas Day, and laboratory workers say blood bank and emergency services will stop nationwide on Monday.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-26-joseph-jenkins-roberts-feature.html"><img src="assets/2026-12-26-jj-roberts-strip.jpg" alt="Portrait of Joseph Jenkins Roberts, first president of Liberia" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Community</span><h3><a href="2026-12-26-joseph-jenkins-roberts-feature.html">Joseph Jenkins Roberts: the merchant who became Liberia's first president, twice</a></h3><p>Born free in Virginia in 1809, Joseph Jenkins Roberts crossed the Atlantic at 20, governed the colony, declared independence in 1847 and led the new republic twice, and Liberia still marks his birthday as a national holiday.</p><p class="meta">Today</p></div></article>
@@ -182,7 +182,7 @@
 
 
 
-  </div>
+  </div><button class="swipe-arrow" type="button" aria-label="More stories">&#8250;</button></div>
 </main>
 
 <footer class="site-footer">
@@ -236,6 +236,28 @@
       var open = nav.classList.toggle('open');
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
       t.innerHTML = open ? '&#10005; Close' : '&#9776; Menu';
+    });
+  })();
+</script>
+
+
+<script>
+  (function () {
+    document.querySelectorAll('.swipe-arrow').forEach(function (btn) {
+      var host = btn.closest('.side-list, .swipe-wrap');
+      if (!host) return;
+      var row = host.querySelector('.swipe-row');
+      if (!row) return;
+      function check() {
+        var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 24;
+        btn.classList.toggle('at-end', end);
+      }
+      btn.addEventListener('click', function () {
+        row.scrollBy({ left: Math.round(row.clientWidth * 0.85), behavior: 'smooth' });
+      });
+      row.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      check();
     });
   })();
 </script>

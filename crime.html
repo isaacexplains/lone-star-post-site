@@ -10,7 +10,7 @@
      point the nav links at the new per-category files. -->
 <title>Crime | Lone Star Post</title>
 <meta name="description" content="The latest Crime stories from Lone Star Post.">
-<link rel="stylesheet" href="styles.css?v=20261207ft1">
+<link rel="stylesheet" href="styles.css?v=20261226sw1">
 <link rel="icon" type="image/jpeg" href="assets/profile-official.jpg">
 </head>
 <body>
@@ -59,7 +59,7 @@
     <h1>Crime</h1>
     <p>Police reports, court cases, and public safety stories from across Liberia, reported carefully and factually.</p>
   </div>
-  <div class="card-grid">
+  <div class="swipe-wrap"><div class="card-grid swipe-row">
     <article class="card"><a href="2026-12-26-zamfara-police-rescue-21-children.html"><img src="assets/2026-12-26-zamfara-rescue-strip.jpg" alt="Rescued children standing outdoors in Zamfara State, Nigeria, after their release by police" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Crime</span><h3><a href="2026-12-26-zamfara-police-rescue-21-children.html">Christmas Day rescue in Zamfara: police free 21 kidnapped children and hand them back to their families</a></h3><p>Bandits invaded Birnin Magaji and Iyaka villages in Gummi on Christmas morning and took women and children. Police anti-kidnapping operatives engaged them, freed all 21 children and recovered an RPG and three motorcycles.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-24-dougbah-town-homes-burned-land-dispute.html"><img src="assets/2026-12-24-dougbah-town-strip.jpg" alt="Burned and collapsed homes in Dougbah Town, Louisiana Township, after the December 18 attack, with residents pictured" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Crime</span><h3><a href="2026-12-24-dougbah-town-homes-burned-land-dispute.html">Gunmen burn more than 40 homes in Dougbah Town land dispute, leaving hundreds homeless</a></h3><p>Armed men firing single barrel guns stormed Dougbah Town in Louisiana Township on December 18 and set more than 40 homes ablaze, driving hundreds of residents from a community that says it warned officials about a land dispute long before the attack, residents told The Liberian Investigator.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-24-worzie-jury-acquits-four-charges-hangs-three.html"><img src="assets/2026-12-24-worzie-lrrrc-strip.jpg" alt="LRRRC officials meeting Church of Jesus Christ representatives in Monrovia in September 2024, when Patrick Worzie led the commission" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Crime</span><h3><a href="2026-12-24-worzie-jury-acquits-four-charges-hangs-three.html">Jury acquits former LRRRC boss Patrick Worzie on four charges and hangs on three in US$1.5M fraud trial</a></h3><p>A jury at the 13th Judicial Circuit Court in Margibi County has acquitted former LRRRC Executive Director Patrick Tarnue Worzie of four charges in the US$1.5 million refugee repatriation fraud case, but could not agree on three other counts, which the judge said would be retried.</p><p class="meta">Today</p></div></article>
@@ -100,7 +100,7 @@
     
     
     
-  </div>
+  </div><button class="swipe-arrow" type="button" aria-label="More stories">&#8250;</button></div>
 </main>
 
 <footer class="site-footer">
@@ -154,6 +154,28 @@
       var open = nav.classList.toggle('open');
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
       t.innerHTML = open ? '&#10005; Close' : '&#9776; Menu';
+    });
+  })();
+</script>
+
+
+<script>
+  (function () {
+    document.querySelectorAll('.swipe-arrow').forEach(function (btn) {
+      var host = btn.closest('.side-list, .swipe-wrap');
+      if (!host) return;
+      var row = host.querySelector('.swipe-row');
+      if (!row) return;
+      function check() {
+        var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 24;
+        btn.classList.toggle('at-end', end);
+      }
+      btn.addEventListener('click', function () {
+        row.scrollBy({ left: Math.round(row.clientWidth * 0.85), behavior: 'smooth' });
+      });
+      row.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      check();
     });
   })();
 </script>

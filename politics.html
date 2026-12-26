@@ -10,7 +10,7 @@
      point the nav links at the new per-category files. -->
 <title>Politics | Lone Star Post</title>
 <meta name="description" content="The latest Politics stories from Lone Star Post.">
-<link rel="stylesheet" href="styles.css?v=20261207ft1">
+<link rel="stylesheet" href="styles.css?v=20261226sw1">
 <link rel="icon" type="image/jpeg" href="assets/profile-official.jpg">
 </head>
 <body>
@@ -59,7 +59,7 @@
     <h1>Politics</h1>
     <p>The latest politics news from Monrovia and the counties: government, the Legislature, elections, and the decisions that shape Liberia.</p>
   </div>
-  <div class="card-grid">
+  <div class="swipe-wrap"><div class="card-grid swipe-row">
                         <article class="card"><a href="2026-12-26-chad-boko-haram-56-soldiers-killed.html"><img src="assets/2026-12-26-chad-lake-patrol-strip.jpg" alt="Chadian soldiers on patrol on Lake Chad" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Politics</span><h3><a href="2026-12-26-chad-boko-haram-56-soldiers-killed.html">Boko Haram attack kills 56 Chadian soldiers and wounds 145 in five hour Lake Chad battle</a></h3><p>Chad's army says 56 of its soldiers were killed and 145 wounded, three of them seriously, when Boko Haram fighters attacked a patrol at Ligui 3 in Lake Province near the Niger border on Thursday, in one of the deadliest recent attacks by the Nigeria based jihadist group.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-26-weah-2017-runoff-today-in-history.html"><img src="assets/2026-12-26-weah-2017-runoff-strip.jpg" alt="George Weah, pictured during his presidency" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Politics</span><h3><a href="2026-12-26-weah-2017-runoff-today-in-history.html">Today in history: on December 26, 2017, George Weah won the runoff that changed Liberian politics</a></h3><p>Nine years ago today, Liberians voted in a presidential runoff that made former football star George Weah president elect, beating Vice President Joseph Boakai and setting up the first democratic transfer of power between rival parties in Liberia since 1944.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-26-kenya-mrima-hill-tribunal.html"><img src="assets/2026-12-26-mrima-hill-strip.jpg" alt="Residents walk along a road below the forested Mrima Hill in Kwale County, Kenya" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Politics</span><h3><a href="2026-12-26-kenya-mrima-hill-tribunal.html">Tribunal clears US-led consortium for Kenya's Sh8.1 trillion Mrima Hill minerals deal</a></h3><p>Kenya's procurement review board has dismissed a rival bidder's challenge to the Mrima Hill tender, clearing the way for the US-led Frontier Minerals consortium to conclude its award for one of Africa's most contested critical minerals sites.</p><p class="meta">Today</p></div></article>
@@ -210,7 +210,7 @@
 
 
 
-  </div>
+  </div><button class="swipe-arrow" type="button" aria-label="More stories">&#8250;</button></div>
 </main>
 
 <footer class="site-footer">
@@ -264,6 +264,28 @@
       var open = nav.classList.toggle('open');
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
       t.innerHTML = open ? '&#10005; Close' : '&#9776; Menu';
+    });
+  })();
+</script>
+
+
+<script>
+  (function () {
+    document.querySelectorAll('.swipe-arrow').forEach(function (btn) {
+      var host = btn.closest('.side-list, .swipe-wrap');
+      if (!host) return;
+      var row = host.querySelector('.swipe-row');
+      if (!row) return;
+      function check() {
+        var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 24;
+        btn.classList.toggle('at-end', end);
+      }
+      btn.addEventListener('click', function () {
+        row.scrollBy({ left: Math.round(row.clientWidth * 0.85), behavior: 'smooth' });
+      });
+      row.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      check();
     });
   })();
 </script>

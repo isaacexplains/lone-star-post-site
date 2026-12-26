@@ -10,7 +10,7 @@
      point the nav links at the new per-category files. -->
 <title>Fun | Lone Star Post</title>
 <meta name="description" content="The latest Fun and entertainment stories from Lone Star Post.">
-<link rel="stylesheet" href="styles.css?v=20261207ft1">
+<link rel="stylesheet" href="styles.css?v=20261226sw1">
 <link rel="icon" type="image/jpeg" href="assets/profile-official.jpg">
 </head>
 <body>
@@ -59,7 +59,7 @@
     <h1>Fun</h1>
     <p>Entertainment, viral moments, music, and the lighter stories everyone in Liberia is talking about.</p>
   </div>
-  <div class="card-grid">
+  <div class="swipe-wrap"><div class="card-grid swipe-row">
     <article class="card"><a href="posts/2026-12-26-today-in-history-tsunami.html"><img src="assets/2026-12-26-tsunami-strip.jpg" alt="A village near Banda Aceh, Sumatra, in ruins after the 2004 Boxing Day tsunami" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Fun</span><h3><a href="posts/2026-12-26-today-in-history-tsunami.html">Today in History, December 26: The morning the sea came in</a></h3><p>Edition 28: on December 26, 2004, a magnitude 9.1 earthquake off Sumatra sent a tsunami across the Indian Ocean that killed 227,898 people in 14 countries. Plus Liberia's 2017 runoff for George Weah, Jack Johnson's 1908 title, the Curies announcing radium in 1898, the first Kwanzaa in 1966, and the Erdington cases that repeated after 157 years.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="posts/2026-12-25-today-in-history-gorbachev.html"><img src="assets/2026-12-25-gorbachev-strip.jpg" alt="Mikhail Gorbachev in Moscow in October 1991" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Fun</span><h3><a href="posts/2026-12-25-today-in-history-gorbachev.html">Today in History, December 25: The Christmas Day a superpower closed down</a></h3><p>Edition 27: on Christmas Day 1991, Mikhail Gorbachev resigned and the Soviet flag came down over the Kremlin for the last time, 35 years ago today. Plus Charlemagne crowned in 800, William the Conqueror crowned in 1066, Washington crossing the Delaware in 1776, Newton born in 1642, and the journalist who wrote his own shipwreck first.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="posts/2026-12-24-today-in-history-truce.html"><img src="assets/2026-12-24-truce-strip.jpg" alt="British and German troops meeting in no man's land during the Christmas Truce, 1914" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Fun</span><h3><a href="posts/2026-12-24-today-in-history-truce.html">Today in History, December 24: The night the guns fell silent for Christmas</a></h3><p>Edition 26: on Christmas Eve 1914 the Christmas Truce began on the Western Front, as enemy soldiers sang carols and met in no man's land. Plus the Treaty of Ghent in 1814, the first Silent Night in 1818, the first radio broadcast in 1906, Cook at Christmas Island in 1777, and the twenty year presidential pattern.</p><p class="meta">Today</p></div></article>
@@ -112,7 +112,7 @@
     
     
     
-  </div>
+  </div><button class="swipe-arrow" type="button" aria-label="More stories">&#8250;</button></div>
 </main>
 
 <footer class="site-footer">
@@ -166,6 +166,28 @@
       var open = nav.classList.toggle('open');
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
       t.innerHTML = open ? '&#10005; Close' : '&#9776; Menu';
+    });
+  })();
+</script>
+
+
+<script>
+  (function () {
+    document.querySelectorAll('.swipe-arrow').forEach(function (btn) {
+      var host = btn.closest('.side-list, .swipe-wrap');
+      if (!host) return;
+      var row = host.querySelector('.swipe-row');
+      if (!row) return;
+      function check() {
+        var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 24;
+        btn.classList.toggle('at-end', end);
+      }
+      btn.addEventListener('click', function () {
+        row.scrollBy({ left: Math.round(row.clientWidth * 0.85), behavior: 'smooth' });
+      });
+      row.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      check();
     });
   })();
 </script>

@@ -10,7 +10,7 @@
      point the nav links at the new per-category files. -->
 <title>Liberians Abroad | Lone Star Post</title>
 <meta name="description" content="The latest Liberians Abroad stories from Lone Star Post.">
-<link rel="stylesheet" href="styles.css?v=20261207ft1">
+<link rel="stylesheet" href="styles.css?v=20261226sw1">
 <link rel="icon" type="image/jpeg" href="assets/profile-official.jpg">
 </head>
 <body>
@@ -59,7 +59,7 @@
     <h1>Liberians Abroad</h1>
     <p>News of Liberian communities in the United States, Europe, and everywhere Liberians have made a home.</p>
   </div>
-  <div class="card-grid">
+  <div class="swipe-wrap"><div class="card-grid swipe-row">
     <article class="card"><a href="2026-12-25-liberians-south-korea-database-2027-agenda.html"><img src="assets/2026-12-24-lask-korea-strip.jpg" alt="Liberia Association in South Korea leaders" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Liberians Abroad</span><h3><a href="2026-12-25-liberians-south-korea-database-2027-agenda.html">Liberians in South Korea build a national database and set their 2027 agenda</a></h3><p>The Liberia Association in South Korea says it has built a national database of Liberians across cities and provinces, secured formal registration and signed a cooperation deal, as it sets out its development agenda for 2027.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-23-liberia-passport-centres-five-minnesota.html"><img src="assets/2026-12-23-passport-centres-strip.jpg" alt="Foreign Minister Sara Beysolow Nyanti seated at her desk beside the Liberian flag" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Liberians Abroad</span><h3><a href="2026-12-23-liberia-passport-centres-five-minnesota.html">Liberia passport services reach five centres at home, plus Minnesota for Liberians abroad</a></h3><p>The Ministry of Foreign Affairs has expanded passport services to Tubmanburg in Bomi and Buchanan in Grand Bassa, taking the new regional centres to five alongside Gbarnga and Zwedru, with passport services also integrated at the consulate in Minnesota for Liberians in the United States.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-21-alcod-boakai-diaspora-personality.html"><img src="assets/2026-12-21-alcod-boakai-strip.jpg" alt="President Boakai speaking at the Liberia Diaspora Annual Conference 2026" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Liberians Abroad</span><h3><a href="2026-12-21-alcod-boakai-diaspora-personality.html">ALCOD names Boakai Diaspora Personality of the Year 2026</a></h3><p>The All-Liberian Conference on Dual Citizenship has named President Joseph Nyuma Boakai its Diaspora Personality of the Year 2026, honouring his push to turn Liberians abroad into partners in national development.</p><p class="meta">Today</p></div></article>
@@ -104,7 +104,7 @@
     
     
     
-  </div>
+  </div><button class="swipe-arrow" type="button" aria-label="More stories">&#8250;</button></div>
 </main>
 
 <footer class="site-footer">
@@ -158,6 +158,28 @@
       var open = nav.classList.toggle('open');
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
       t.innerHTML = open ? '&#10005; Close' : '&#9776; Menu';
+    });
+  })();
+</script>
+
+
+<script>
+  (function () {
+    document.querySelectorAll('.swipe-arrow').forEach(function (btn) {
+      var host = btn.closest('.side-list, .swipe-wrap');
+      if (!host) return;
+      var row = host.querySelector('.swipe-row');
+      if (!row) return;
+      function check() {
+        var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 24;
+        btn.classList.toggle('at-end', end);
+      }
+      btn.addEventListener('click', function () {
+        row.scrollBy({ left: Math.round(row.clientWidth * 0.85), behavior: 'smooth' });
+      });
+      row.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      check();
     });
   })();
 </script>
