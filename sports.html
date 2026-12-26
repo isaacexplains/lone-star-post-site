@@ -10,7 +10,7 @@
      point the nav links at the new per-category files. -->
 <title>Sports | Lone Star Post</title>
 <meta name="description" content="The latest Sports stories from Lone Star Post.">
-<link rel="stylesheet" href="styles.css?v=20261207ft1">
+<link rel="stylesheet" href="styles.css?v=20261226sw1">
 <link rel="icon" type="image/jpeg" href="assets/profile-official.jpg">
 <style>
   .section-sub { color:#5a6580; margin:0 0 6px; }
@@ -63,7 +63,7 @@
     <h1>Sports</h1>
     <p>Liberian sports as it happens: the Lone Star, the county meet, local leagues, and Liberian athletes at home and abroad.</p>
   </div>
-  <div class="card-grid">
+  <div class="swipe-wrap"><div class="card-grid swipe-row">
         <article class="card"><a href="2026-12-25-county-meet-basketball-final-day.html"><img src="assets/2026-12-25-county-meet-basketball-final-skd-strip.jpg" alt="The Samuel Kanyon Doe Sports Complex in Paynesville, home of the County Meet basketball finals" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Sports</span><h3><a href="2026-12-25-county-meet-basketball-final-day.html">County Meet basketball crown is decided tomorrow at the SKD Gymnasium</a></h3><p>The National County Sports Meet crowns its first champions of finals weekend on Saturday, when the basketball third place match and final close the indoor programme at the SKD Gymnasium in Paynesville.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-25-clarence-munyai-dies-28.html"><img src="assets/2026-12-25-munyai-strip.jpg" alt="Clarence Munyai in South Africa colours in 2019" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Sports</span><h3><a href="2026-12-25-clarence-munyai-dies-28.html">South Africa 200m record holder Clarence Munyai dies at 28</a></h3><p>South African athletics is in mourning after Clarence Munyai, the national 200 metres record holder and a two time Olympian, died on Christmas Eve at the age of 28, his family has confirmed.</p><p class="meta">Today</p></div></article>
 <article class="card"><a href="2026-12-24-martin-sherif-everton-u21-two-assists.html"><img src="assets/2026-12-24-sherif-everton-strip.jpg" alt="Martin Sherif in an Everton shirt during a match" style="max-width:100%;height:auto;display:block;"></a><div class="card-body"><span class="tag">Sports</span><h3><a href="2026-12-24-martin-sherif-everton-u21-two-assists.html">Liberian-born Martin Sherif sets up two goals on his first Everton U21 start of the season</a></h3><p>Liberian-born forward Martin Sherif, 20, set up two goals on his first start of the season for Everton Under-21s, helping the young Toffees beat West Bromwich Albion Under-21s 5-3 after racing into a 4-0 lead inside 23 minutes.</p><p class="meta">Today</p></div></article>
@@ -121,7 +121,7 @@
 
 
 
-  </div>
+  </div><button class="swipe-arrow" type="button" aria-label="More stories">&#8250;</button></div>
 
   <h2 class="section-title" id="county-meet">National County Sports Meet 2026</h2>
   <p class="section-sub">The County Meet final is set at the SKD Sports Complex. Nimba beat Grand Bassa 3-0 and Bong beat Bomi 4-1 in the semi finals on Wednesday, December 23, so Nimba meet Bong in the final on Sunday, December 27 at 6:00 PM, Liberia time. Every game streams live on the official Intel Sports TV stream (an Intel Sports account is needed to watch).</p>
@@ -389,6 +389,28 @@
       var open = nav.classList.toggle('open');
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
       t.innerHTML = open ? '&#10005; Close' : '&#9776; Menu';
+    });
+  })();
+</script>
+
+
+<script>
+  (function () {
+    document.querySelectorAll('.swipe-arrow').forEach(function (btn) {
+      var host = btn.closest('.side-list, .swipe-wrap');
+      if (!host) return;
+      var row = host.querySelector('.swipe-row');
+      if (!row) return;
+      function check() {
+        var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 24;
+        btn.classList.toggle('at-end', end);
+      }
+      btn.addEventListener('click', function () {
+        row.scrollBy({ left: Math.round(row.clientWidth * 0.85), behavior: 'smooth' });
+      });
+      row.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      check();
     });
   })();
 </script>
